@@ -1,0 +1,5 @@
+#title WindowIsBordered [RCBasic Doc]
+#header Function WindowIsBordered()
+
+Returns true if the window has a border, otherwise it will return false.
+

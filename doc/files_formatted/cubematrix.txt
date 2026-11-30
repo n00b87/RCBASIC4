@@ -1,0 +1,5 @@
+#title CubeMatrix [RCBasic Doc]
+#header Function CubeMatrix(mA, mB)
+
+Returns matrix mA raised to the 3rd power
+

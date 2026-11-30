@@ -1,0 +1,5 @@
+#title GetWindowPosition [RCBasic Doc]
+#header Sub GetWindowPosition( ByRef x, ByRef y )
+
+Gets the window position.
+

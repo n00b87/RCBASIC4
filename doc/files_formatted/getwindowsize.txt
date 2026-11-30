@@ -1,0 +1,5 @@
+#title GetWindowSize [RCBasic Doc]
+#header Sub GetWindowSize( ByRef w, ByRef h )
+
+Gets the size of the window.
+

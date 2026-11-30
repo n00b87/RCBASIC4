@@ -1,0 +1,7 @@
+#title CloseWindow [RCBasic Doc]
+#header Sub CloseWindow( )
+
+Closes the graphics window
+
+#ref OpenWindow
+

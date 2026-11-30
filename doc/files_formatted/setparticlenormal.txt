@@ -1,0 +1,10 @@
+#title SetParticleNormal [RCBasic Doc]
+#header Sub  SetParticleNormal( actor,  x,  y,  z)
+
+Sets the normal of a particle emitter
+
+Note: Only applies to cylinder particle emitter
+
+#ref GetParticleNormal
+
+

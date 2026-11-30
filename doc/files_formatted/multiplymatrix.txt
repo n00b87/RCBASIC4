@@ -1,0 +1,5 @@
+#title MultiplyMatrix [RCBasic Doc]
+#header Function MultiplyMatrix(mA, mB, mC)
+
+Multiply matrix mA and mB and store the result in mC 
+

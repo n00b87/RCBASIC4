@@ -1,0 +1,5 @@
+#title ReadLine$ [RCBasic Doc]
+#header Function ReadLine$(stream)
+
+Returns the current line in the file.
+

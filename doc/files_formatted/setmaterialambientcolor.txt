@@ -1,0 +1,5 @@
+#title SetMaterialAmbientColor [RCBasic Doc]
+#header Sub  SetMaterialAmbientColor( material_id,  color)
+
+Sets the ambient color of a material
+

@@ -1,0 +1,7 @@
+#title SetActorLinearVelocityLocal [RCBasic Doc]
+#header Sub SetActorLinearVelocityLocal( actor,   x,   y,   z)
+
+Sets actor's linear velocity
+
+#ref GetActorLinearVelocityLocal SetActorLinearVelocityWorld
+

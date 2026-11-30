@@ -5189,7 +5189,7 @@ int main(int argc, char * argv[])
     //ogles2 test
     #ifdef RC_TESTING
     //rc_intern_dirChange("/home/n00b/GameDev/Ambient/Ambient_Project");
-	rc_intern_dirChange("/home/n00b/Desktop/test_stuff");
+	rc_intern_dirChange("/home/n00b/GameDev/Ambient/Ambient_Project");
 	//rc_intern_dirChange("/home/n00b/Programs/out/rcbasic/examples/BSP_Map_Demo");
 	//rc_intern_dirChange("/home/n00b/Programs/rcbasic/examples/Boundary_Check");
 	//rc_filename = "main.cbc";

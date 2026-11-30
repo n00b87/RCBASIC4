@@ -1,0 +1,4 @@
+#title ResetSpriteContactFriction [RCBasic Doc]
+#header sub ResetSpriteContactFriction( contact_id )
+
+

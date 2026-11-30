@@ -1,0 +1,8 @@
+#title GetSpriteFriction [RCBasic Doc]
+#header Function GetSpriteFriction( spr_id )
+
+Returns a sprite's friction
+
+#ref GetSpriteFriction
+
+

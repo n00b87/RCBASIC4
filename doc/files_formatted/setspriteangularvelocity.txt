@@ -1,0 +1,7 @@
+#title SetSpriteAngularVelocity [RCBasic Doc]
+#header Sub SetSpriteAngularVelocity( spr_id,   av)
+
+Sets the angular velocity of a sprite
+
+#ref GetSpriteAngularVelocity
+

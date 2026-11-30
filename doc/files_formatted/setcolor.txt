@@ -1,0 +1,5 @@
+#title SetColor [RCBasic Doc]
+#header Sub SetColor(c)
+
+Sets the current draw color
+

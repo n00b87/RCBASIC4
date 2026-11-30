@@ -1,0 +1,5 @@
+#title RaiseWindow [RCBasic Doc]
+#header Sub RaiseWindow( )
+
+Places the current window on top of the other windows.
+

@@ -1,0 +1,7 @@
+#title AddSceneSkyDome [RCBasic Doc]
+#header Sub AddSceneSkyDome( img )
+
+Adds a sky dome to the scene
+
+#ref AddSceneSkyDomeEx
+

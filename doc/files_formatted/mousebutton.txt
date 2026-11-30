@@ -1,0 +1,5 @@
+#title MouseButton [RCBasic Doc]
+#header Function MouseButton(mb)
+
+Returns true if mouse button is pressed
+

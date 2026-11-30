@@ -1,0 +1,5 @@
+#title Radians [RCBasic Doc]
+#header Function Radians(d)
+
+Returns an angle converted from degrees to radians
+

@@ -1,0 +1,5 @@
+#title Rect [RCBasic Doc]
+#header Sub Rect(x, y, w, h)
+
+Draws a rectangle to the current canvas.
+

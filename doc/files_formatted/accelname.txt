@@ -1,0 +1,7 @@
+#title AccelName$ [RCBasic Doc]
+#header Function AccelName$(accel_num)
+
+
+Returns the name of an accelerometer
+
+

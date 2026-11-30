@@ -1,0 +1,5 @@
+#title CreateMaterial [RCBasic Doc]
+#header Function  CreateMaterial()
+
+Returns a new material
+

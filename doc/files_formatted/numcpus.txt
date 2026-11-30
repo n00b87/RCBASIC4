@@ -1,0 +1,7 @@
+#title NumCPUs [RCBasic Doc]
+#header Function NumCPUs()
+
+Returns the number of CPUs (ie. cores) available
+
+
+

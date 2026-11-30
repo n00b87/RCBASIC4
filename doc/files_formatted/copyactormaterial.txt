@@ -1,0 +1,5 @@
+#title CopyActorMaterial [RCBasic Doc]
+#header Function CopyActorMaterial( actor,  material_num)
+
+Returns a material id for a copy of an actor's material
+

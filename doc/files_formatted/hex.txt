@@ -1,0 +1,5 @@
+#title Hex$ [RCBasic Doc]
+#header Function Hex$(n)
+
+Returns a hexadecimal representation of a number.
+

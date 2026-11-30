@@ -1,0 +1,5 @@
+#title Cls [RCBasic Doc]
+#header Sub Cls()
+
+Clears the back buffer on the window
+

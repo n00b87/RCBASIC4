@@ -1,0 +1,5 @@
+#title Tan [RCBasic Doc]
+#header Function Tan(n)
+
+Returns the tangent of n
+

@@ -1,0 +1,5 @@
+#title StringFill$ [RCBasic Doc]
+#header Function StringFill$(src$, n)
+
+Returns a string filled with src$ repeated n times
+

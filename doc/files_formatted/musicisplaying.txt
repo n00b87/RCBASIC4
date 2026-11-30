@@ -1,0 +1,5 @@
+#title MusicIsPlaying [RCBasic Doc]
+#header Function MusicIsPlaying()
+
+Returns true if the music track is currently playing
+

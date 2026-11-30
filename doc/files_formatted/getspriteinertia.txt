@@ -1,0 +1,5 @@
+#title GetSpriteInertia [RCBasic Doc]
+#header Function  GetSpriteInertia( spr_id)
+
+Returns the rotational inertia of the body about the local origin. 
+

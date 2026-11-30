@@ -1,0 +1,5 @@
+#title LCase$ [RCBasic Doc]
+#header Function LCase$(src$)
+
+Returns src$ converted to a completely lower-case string
+

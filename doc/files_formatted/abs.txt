@@ -1,0 +1,5 @@
+#title Abs [RCBasic Doc]
+#header Function Abs(n)
+
+Returns the absolute value of n
+

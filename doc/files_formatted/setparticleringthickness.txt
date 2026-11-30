@@ -1,0 +1,10 @@
+#title SetParticleRingThickness [RCBasic Doc]
+#header Sub  SetParticleRingThickness( actor,  ringThickness)
+
+Sets the thickness of a ring emitter
+
+Note: Only applies to ring emitter
+
+#ref GetParticleRingThickness
+
+

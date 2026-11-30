@@ -1,0 +1,5 @@
+#title GetHingeAngle [RCBasic Doc]
+#header Function  GetHingeAngle( constraint_id)
+
+Returns the angle of a hinge constraint
+

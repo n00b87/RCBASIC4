@@ -1,0 +1,7 @@
+#title SetSpriteGravityScale [RCBasic Doc]
+#header Sub SetSpriteGravityScale( spr_id,   g_scale)
+
+Sets the affect of gravity on a sprite
+
+#ref GetSpriteGravityScale
+

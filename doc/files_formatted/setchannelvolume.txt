@@ -1,0 +1,5 @@
+#title SetChannelVolume [RCBasic Doc]
+#header Sub SetChannelVolume(channel, vol)
+
+Sets the volume of the audio on a channel
+

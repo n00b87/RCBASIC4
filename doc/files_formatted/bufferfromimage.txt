@@ -1,0 +1,5 @@
+#title BufferFromImage [RCBasic Doc]
+#header Sub BufferFromImage(slot, ByRef buffer)
+
+
+

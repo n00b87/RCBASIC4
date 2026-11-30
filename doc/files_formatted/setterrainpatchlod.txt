@@ -1,0 +1,5 @@
+#title SetTerrainPatchLOD [RCBasic Doc]
+#header Sub SetTerrainPatchLOD( actor, patchX, patchZ, LOD )
+
+Manually sets the LOD of a patch. 
+

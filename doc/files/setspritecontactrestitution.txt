@@ -1,0 +1,4 @@
+#title SetSpriteContactRestitution [RCBasic Doc]
+#header sub SetSpriteContactRestitution( contact_id, restitution )
+
+

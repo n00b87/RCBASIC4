@@ -1,0 +1,5 @@
+#title Cos [RCBasic Doc]
+#header Function Cos(n)
+
+Returns the Cosine of an angle
+

@@ -1,0 +1,5 @@
+#title FileLength [RCBasic Doc]
+#header Function FileLength(fileName$)
+
+ Returns the size of a file in bytes.
+

@@ -1,0 +1,5 @@
+#title Ucase$ [RCBasic Doc]
+#header Function Ucase$(src$)
+
+Returns src$ with all characters uppercase
+

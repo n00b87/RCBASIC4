@@ -1,0 +1,5 @@
+#title NumGyros [RCBasic Doc]
+#header Function NumGyros()
+
+Returns the number Gyros detected in the current touch event
+

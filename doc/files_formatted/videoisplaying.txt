@@ -1,0 +1,5 @@
+#title VideoIsPlaying [RCBasic Doc]
+#header Function VideoIsPlaying()
+
+Returns true if a video is playing
+

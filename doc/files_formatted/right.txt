@@ -1,0 +1,5 @@
+#title Right$ [RCBasic Doc]
+#header Function Right$(src$, n)
+
+Returns n number of characters from the right side of src$.
+

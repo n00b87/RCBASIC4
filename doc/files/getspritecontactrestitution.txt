@@ -1,0 +1,4 @@
+#title GetSpriteContactRestitution [RCBasic Doc]
+#header function GetSpriteContactRestitution( contact_id )
+
+

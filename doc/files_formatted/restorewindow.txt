@@ -1,0 +1,5 @@
+#title RestoreWindow [RCBasic Doc]
+#header Sub RestoreWindow( )
+
+Restores the window if minimized
+

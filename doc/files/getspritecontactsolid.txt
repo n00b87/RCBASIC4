@@ -1,0 +1,4 @@
+#title GetSpriteContactSolid [RCBasic Doc]
+#header function GetSpriteContactSolid( contact_id )
+
+

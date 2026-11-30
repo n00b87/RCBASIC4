@@ -1,0 +1,5 @@
+#title DeleteMesh [RCBasic Doc]
+#header Sub DeleteMesh( mesh )
+
+Removes a mesh from memory
+

@@ -1,0 +1,5 @@
+#title SetMusicVolume [RCBasic Doc]
+#header Sub SetMusicVolume(vol)
+
+Sets the volume of the loaded music track
+

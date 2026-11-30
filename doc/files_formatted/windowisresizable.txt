@@ -1,0 +1,5 @@
+#title WindowIsResizable [RCBasic Doc]
+#header Function WindowIsResizable()
+
+Returns true if the window is resizable, otherwise it will return false.
+

@@ -1,0 +1,7 @@
+#title CanvasClip [RCBasic Doc]
+#header Function CanvasClip(x, y, w, h)
+
+Returns an image id with a selected portion of the active drawing canvas saved
+
+#ref WindowClip
+

@@ -1,0 +1,5 @@
+#title SetLightAttenuation [RCBasic Doc]
+#header Sub SetLightAttenuation( actor, l_constant, l_linear, l_quadratic )
+
+Sets the light strength fading over distance. Overrident by setting radius.
+

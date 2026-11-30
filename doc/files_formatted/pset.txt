@@ -1,0 +1,5 @@
+#title Pset [RCBasic Doc]
+#header Sub Pset(x,y)
+
+Draws a pixel
+

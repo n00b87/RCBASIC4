@@ -1,0 +1,5 @@
+#title GetPixel [RCBasic Doc]
+#header Function GetPixel(x,y)
+
+Returns the color of a pixel
+

@@ -1,0 +1,5 @@
+#title SetMaterialNormalize [RCBasic Doc]
+#header Sub  SetMaterialNormalize( material_id,  flag)
+
+Sets whether normals should be normalized
+

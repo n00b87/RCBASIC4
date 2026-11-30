@@ -1,0 +1,5 @@
+#title RemoveFile [RCBasic Doc]
+#header Function RemoveFile(fileName$)
+
+Removes a file.
+

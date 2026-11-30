@@ -1,0 +1,11 @@
+#title GetJointSpeed [RCBasic Doc]
+#header Function  GetJointSpeed( joint_id)
+
+Returns the current joint angle speed
+
+Used with
+#list ul
+#li Prismatic Joint
+#li Revolute Joint
+#/list
+

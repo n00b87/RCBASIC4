@@ -1,0 +1,5 @@
+#title LoadFont [RCBasic Doc]
+#header Function LoadFont(fnt_file$, font_size)
+
+Returns a font id for a font with glyphs of font_size
+

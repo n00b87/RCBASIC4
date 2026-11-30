@@ -1,0 +1,5 @@
+#title GetMeshPolygonCount [RCBasic Doc]
+#header Function GetMeshPolygonCount( mesh )
+
+Returns the number of polygons in a mesh
+

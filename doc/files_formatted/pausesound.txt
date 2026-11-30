@@ -1,0 +1,5 @@
+#title PauseSound [RCBasic Doc]
+#header Sub PauseSound(channel)
+
+Pauses a sound at its current position.
+

@@ -1,0 +1,5 @@
+#title CopyMaterial [RCBasic Doc]
+#header Function CopyMaterial( smaterial_id)
+
+Returns a copy of a material
+

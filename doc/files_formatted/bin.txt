@@ -1,0 +1,5 @@
+#title Bin$ [RCBasic Doc]
+#header Function Bin$(n)
+
+Returns the binary representation of a number.
+

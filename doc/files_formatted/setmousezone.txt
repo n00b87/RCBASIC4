@@ -1,0 +1,5 @@
+#title SetMouseZone [RCBasic Doc]
+#header Sub SetMouseZone(x, y, w, h)
+
+Constrains the mouse to a specified area of the window
+

@@ -1,0 +1,5 @@
+#title ChangeDir [RCBasic Doc]
+#header Sub ChangeDir(p$)
+
+Sets the working directory that the directory commands use
+

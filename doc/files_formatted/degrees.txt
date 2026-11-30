@@ -1,0 +1,5 @@
+#title Degrees [RCBasic Doc]
+#header Function Degrees(r)
+
+Returns angle converted from radians to degrees
+

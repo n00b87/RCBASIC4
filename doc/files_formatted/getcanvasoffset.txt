@@ -1,0 +1,7 @@
+#title GetCanvasOffset [RCBasic Doc]
+#header Sub GetCanvasOffset(c_num, ByRef x, ByRef y)
+
+Returns view offset of a canvas
+
+#ref SetCanvasOffset
+

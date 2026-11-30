@@ -1,0 +1,4 @@
+#title ResetSpriteContactRestitutionThreshold [RCBasic Doc]
+#header sub ResetSpriteContactRestitutionThreshold( contact_id )
+
+

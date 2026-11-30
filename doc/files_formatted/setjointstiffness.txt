@@ -1,0 +1,14 @@
+#title SetJointStiffness [RCBasic Doc]
+#header Sub SetJointStiffness( joint_id,   stiffness)
+
+Sets how rigid a joint is
+
+Used with:
+#list ul
+#li Distance Joint
+#li Weld Joint
+#li Wheel Join
+#/list
+
+#ref GetJointStiffness
+

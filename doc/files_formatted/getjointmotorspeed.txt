@@ -1,0 +1,14 @@
+#title GetJointMotorSpeed [RCBasic Doc]
+#header Function  GetJointMotorSpeed( joint_id)
+
+Returns the motor speed
+
+Used with
+#list ul
+#li Prismatic Joint
+#li Revolute Joint
+#li Wheel Joint
+#/list
+
+#ref SetJointMotorSpeed
+

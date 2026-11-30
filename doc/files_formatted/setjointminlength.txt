@@ -1,0 +1,9 @@
+#title SetJointMinLength [RCBasic Doc]
+#header Sub SetJointMinLength( joint_id,   jlen)
+
+Set the minimum allowable length between two connected bodies
+
+Used with Distance Joint
+
+#ref SetJointMaxLength
+

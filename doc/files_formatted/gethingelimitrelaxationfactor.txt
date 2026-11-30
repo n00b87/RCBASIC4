@@ -1,0 +1,5 @@
+#title GetHingeLimitRelaxationFactor [RCBasic Doc]
+#header Function  GetHingeLimitRelaxationFactor( constraint_id)
+
+
+

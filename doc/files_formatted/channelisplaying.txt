@@ -1,0 +1,7 @@
+#title ChannelIsPlaying [RCBasic Doc]
+#header Function ChannelIsPlaying(channel)
+
+Returns true if an audio channel is playing
+
+#ref ChannelIsPaused PlaySound PlaySoundTimed
+

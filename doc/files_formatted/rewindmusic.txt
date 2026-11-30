@@ -1,0 +1,5 @@
+#title RewindMusic [RCBasic Doc]
+#header Sub RewindMusic()
+
+Rewinds the music track.
+

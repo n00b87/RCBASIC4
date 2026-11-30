@@ -1,0 +1,7 @@
+#title SpriteIsAwake [RCBasic Doc]
+#header Function SpriteIsAwake( spr_id)
+
+Wakes a sleeping sprite
+
+#ref SetSpriteAwake SpriteIsSleepAllowed SetSpriteSleepAllowed
+

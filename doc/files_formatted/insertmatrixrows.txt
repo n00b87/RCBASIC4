@@ -1,0 +1,5 @@
+#title InsertMatrixRows [RCBasic Doc]
+#header Function InsertMatrixRows(mA, r, num_rows)
+
+Insert a number of empty rows into matrix mA starting at the specified row. 
+

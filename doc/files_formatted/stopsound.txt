@@ -1,0 +1,5 @@
+#title StopSound [RCBasic Doc]
+#header Sub StopSound(channel)
+
+Stops playing sound on the specified channel
+

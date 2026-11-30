@@ -1,0 +1,5 @@
+#title GetLightFalloff [RCBasic Doc]
+#header Function GetLightFalloff( actor )
+
+Returns the strength decrease between the inner and outer cone of a light
+

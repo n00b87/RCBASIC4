@@ -1,0 +1,5 @@
+#title GetTouchFinger [RCBasic Doc]
+#header Sub GetTouchFinger(finger, ByRef x, ByRef y, ByRef pressure)
+
+Gets the position and pressure of a finger on a touch event
+

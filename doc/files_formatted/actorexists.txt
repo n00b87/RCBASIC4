@@ -1,0 +1,5 @@
+#title ActorExists [RCBasic Doc]
+#header Function ActorExists( actor )
+
+Returns true if the id passed is a valid actor
+

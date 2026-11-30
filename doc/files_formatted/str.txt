@@ -1,0 +1,5 @@
+#title Str$ [RCBasic Doc]
+#header Function Str$(n)
+
+Returns a number converted to a string
+

@@ -1,0 +1,5 @@
+#title Sqrt [RCBasic Doc]
+#header Function Sqrt(n)
+
+Returns the square root of n
+

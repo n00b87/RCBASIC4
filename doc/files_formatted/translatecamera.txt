@@ -1,0 +1,5 @@
+#title TranslateCamera [RCBasic Doc]
+#header Sub TranslateCamera( x, y, z)
+
+Moves the camera relative to its current position
+

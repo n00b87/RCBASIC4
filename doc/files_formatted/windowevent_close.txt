@@ -1,0 +1,5 @@
+#title WindowEvent_Close [RCBasic Doc]
+#header Function WindowEvent_Close()
+
+Returns true if the window close event is called.
+

@@ -1,0 +1,5 @@
+#title ClearMouseZone [RCBasic Doc]
+#header Sub ClearMouseZone()
+
+Removes the previously set mouse zone from the window
+

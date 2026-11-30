@@ -1,0 +1,5 @@
+#title LoadSound [RCBasic Doc]
+#header Function LoadSound(snd_file$)
+
+Returns an id for a loaded audio track
+

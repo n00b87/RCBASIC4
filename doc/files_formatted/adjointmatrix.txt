@@ -1,0 +1,5 @@
+#title AdjointMatrix [RCBasic Doc]
+#header Function AdjointMatrix(mA, mB)
+
+Stores the adjoint matrix of mA in mB 
+

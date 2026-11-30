@@ -1,0 +1,5 @@
+#title Time$ [RCBasic Doc]
+#header Function Time$()
+
+Returns the current time in "HH:MM:SS" format
+

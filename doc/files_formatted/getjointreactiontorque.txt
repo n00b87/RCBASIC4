@@ -1,0 +1,9 @@
+#title GetJointReactionTorque [RCBasic Doc]
+#header Function  GetJointReactionTorque( joint_id, inv_dt)
+
+Returns the reaction torque on bodyB in N*m
+
+Can be used with all joints
+
+#ref GetJointReactionForce
+

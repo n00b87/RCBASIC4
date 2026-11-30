@@ -1,0 +1,7 @@
+#title GetSpriteRestitutionThreshold [RCBasic Doc]
+#header Function GetSpriteRestitutionThreshold( spr_id )
+
+Returns the restitution velocity threshold for a sprite
+
+#ref SetSpriteRestitutionThreshold
+

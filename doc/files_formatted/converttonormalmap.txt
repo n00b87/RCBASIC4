@@ -1,0 +1,5 @@
+#title ConvertToNormalMap [RCBasic Doc]
+#header Sub ConvertToNormalMap(img_id, amp)
+
+Converts an image to a format for normal maps
+

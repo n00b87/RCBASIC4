@@ -1,0 +1,5 @@
+#title GetWindowMaxSize [RCBasic Doc]
+#header Sub GetWindowMaxSize( ByRef w, ByRef h)
+
+Gets the maximum size of a window.
+

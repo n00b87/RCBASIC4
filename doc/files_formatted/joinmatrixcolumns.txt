@@ -1,0 +1,5 @@
+#title JoinMatrixColumns [RCBasic Doc]
+#header Sub JoinMatrixColumns(mA, mB, mC)
+
+Appends the columns in matrix mB below matrix mA. 
+

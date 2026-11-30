@@ -1,0 +1,5 @@
+#title GetClipboardText$ [RCBasic Doc]
+#header Function GetClipboardText$( )
+
+Returns the clipboard text.
+

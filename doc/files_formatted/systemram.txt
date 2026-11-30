@@ -1,0 +1,5 @@
+#title SystemRam [RCBasic Doc]
+#header Function SystemRam()
+
+Returns the amount of RAM available
+

@@ -1,0 +1,5 @@
+#title SetCanvasColorMod [RCBasic Doc]
+#header Sub SetCanvasColorMod(c_num, c)
+
+Sets the color modulation value for a canvas
+

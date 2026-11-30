@@ -1,0 +1,5 @@
+#title UnAugmentMatrix [RCBasic Doc]
+#header Function UnAugmentMatrix(mA, mB, mC)
+
+Splits matrix mA into coefficient mB and augment mC 
+

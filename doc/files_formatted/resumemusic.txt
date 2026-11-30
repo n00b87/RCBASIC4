@@ -1,0 +1,5 @@
+#title ResumeMusic [RCBasic Doc]
+#header Sub ResumeMusic()
+
+Resumes playing music.
+

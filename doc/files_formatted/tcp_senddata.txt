@@ -1,0 +1,5 @@
+#title TCP_SendData [RCBasic Doc]
+#header Sub TCP_SendData(socket, sData$)
+
+Send data through the given socket.
+

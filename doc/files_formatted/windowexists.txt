@@ -1,0 +1,5 @@
+#title WindowExists [RCBasic Doc]
+#header Function WindowExists()
+
+Returns true if the window is open
+

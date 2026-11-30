@@ -1,0 +1,5 @@
+#title System [RCBasic Doc]
+#header Function System(cmd$)
+
+Runs an operating system command
+

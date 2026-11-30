@@ -1,0 +1,4 @@
+#title SetActorContactSpinningFriction [RCBasic Doc]
+#header Sub SetActorContactSpinningFriction(contact_id, spin_friction)
+
+

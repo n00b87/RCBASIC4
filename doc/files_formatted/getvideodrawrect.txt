@@ -1,0 +1,5 @@
+#title GetVideoDrawRect [RCBasic Doc]
+#header Sub GetVideoDrawRect(ByRef x, ByRef y, ByRef w, ByRef h)
+
+Gets the position and dimensions of the area video playback is shown at.
+

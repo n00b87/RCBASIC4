@@ -1,0 +1,5 @@
+#title DrawImage_Rotozoom [RCBasic Doc]
+#header Sub DrawImage_Rotozoom(slot, x, y, angle, zx, zy)
+
+ Draws an image to the current canvas rotated and scaled
+

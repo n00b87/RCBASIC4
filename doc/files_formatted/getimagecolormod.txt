@@ -1,0 +1,5 @@
+#title GetImageColorMod [RCBasic Doc]
+#header Function GetImageColorMod(img)
+
+Returns the color modulation of an image
+

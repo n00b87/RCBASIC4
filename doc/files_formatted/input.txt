@@ -1,0 +1,5 @@
+#title Input$ [RCBasic Doc]
+#header Function Input$(prompt$)
+
+Returns user input from the console
+

@@ -1,0 +1,5 @@
+#title SetSoundChannels [RCBasic Doc]
+#header Sub SetSoundChannels(max_channels)
+
+Sets the maximum number of sound channels.
+

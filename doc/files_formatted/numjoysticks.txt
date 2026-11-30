@@ -1,0 +1,5 @@
+#title NumJoysticks [RCBasic Doc]
+#header Function NumJoysticks()
+
+Returns the number of joysticks detected
+

@@ -1,0 +1,5 @@
+#title SubtractMatrix [RCBasic Doc]
+#header Function SubtractMatrix(mA, mB, mC)
+
+Stores matrix mA minus matrix mB in matrix mC
+

@@ -1,0 +1,5 @@
+#title GyroName$ [RCBasic Doc]
+#header Function GyroName$(gyro_num)
+
+Returns the name of the gyroscope.
+

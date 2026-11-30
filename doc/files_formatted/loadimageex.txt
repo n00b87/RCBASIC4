@@ -1,0 +1,5 @@
+#title LoadImageEx [RCBasic Doc]
+#header Function LoadImageEx(img$, colkey)
+
+Returns an image id for an image loaded into memory
+

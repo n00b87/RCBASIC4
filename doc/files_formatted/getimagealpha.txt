@@ -1,0 +1,5 @@
+#title GetImageAlpha [RCBasic Doc]
+#header Function GetImageAlpha( img_id )
+
+Returns the alpha blend value of an image
+

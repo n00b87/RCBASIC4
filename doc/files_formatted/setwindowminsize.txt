@@ -1,0 +1,5 @@
+#title SetWindowMinSize [RCBasic Doc]
+#header Sub SetWindowMinSize( w, h)
+
+Sets the min size for a resizable window
+

@@ -1,0 +1,5 @@
+#title MouseX [RCBasic Doc]
+#header Function MouseX()
+
+Returns the mouse x position
+

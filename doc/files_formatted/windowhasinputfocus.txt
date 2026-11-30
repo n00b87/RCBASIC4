@@ -1,0 +1,5 @@
+#title WindowHasInputFocus [RCBasic Doc]
+#header Function WindowHasInputFocus()
+
+Returns true if the window has input focus, otherwise it returns false.
+

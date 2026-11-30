@@ -1,0 +1,5 @@
+#title ReadInput_GetText$ [RCBasic Doc]
+#header Function ReadInput_GetText$()
+
+
+

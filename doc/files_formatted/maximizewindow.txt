@@ -1,0 +1,5 @@
+#title MaximizeWindow [RCBasic Doc]
+#header Sub MaximizeWindow()
+
+Maximizes the window
+

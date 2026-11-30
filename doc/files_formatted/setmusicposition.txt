@@ -1,0 +1,5 @@
+#title SetMusicPosition [RCBasic Doc]
+#header Sub SetMusicPosition(pos)
+
+Sets the position of the loaded music track
+

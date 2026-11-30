@@ -1,0 +1,9 @@
+#title GetJointCurrentLength [RCBasic Doc]
+#header Function  GetJointCurrentLength( joint_id)
+
+Returns the current distance between BodyA and BodyB
+
+Used with Distance Joint
+
+#ref GetJointLength
+

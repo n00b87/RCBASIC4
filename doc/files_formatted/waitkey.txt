@@ -1,0 +1,5 @@
+#title WaitKey [RCBasic Doc]
+#header Function WaitKey()
+
+Halts execution of a program until a key is pressed.
+

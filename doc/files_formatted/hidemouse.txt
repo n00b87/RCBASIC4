@@ -1,0 +1,5 @@
+#title HideMouse [RCBasic Doc]
+#header Sub HideMouse()
+
+Makes the mouse cursor invisible.
+

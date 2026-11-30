@@ -1,0 +1,5 @@
+#title Frac [RCBasic Doc]
+#header Function Frac(n)
+
+Returns the decimal portion of a number.
+

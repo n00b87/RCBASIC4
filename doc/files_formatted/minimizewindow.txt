@@ -1,0 +1,5 @@
+#title MinimizeWindow [RCBasic Doc]
+#header Sub MinimizeWindow()
+
+Minimizes the window
+

@@ -1,0 +1,5 @@
+#title Runtime$ [RCBasic Doc]
+#header Function Runtime$()
+
+Returns the path to the RCBasic runtime that launched the current program 
+

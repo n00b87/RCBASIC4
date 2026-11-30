@@ -1,0 +1,5 @@
+#title GetTouch [RCBasic Doc]
+#header Sub GetTouch(ByRef status, ByRef x, ByRef y, ByRef dx, ByRef dy)
+
+Gets the position and distance of motion of a touch event
+

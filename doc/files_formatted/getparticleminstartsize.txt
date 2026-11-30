@@ -1,0 +1,7 @@
+#title GetParticleMinStartSize [RCBasic Doc]
+#header Sub  GetParticleMinStartSize( actor, ByRef w, ByRef h)
+
+Gets the min start size for particle emitter
+
+#ref SetParticleMinStartSize
+

@@ -1,0 +1,5 @@
+#title SetMaterialPointCloud [RCBasic Doc]
+#header Sub  SetMaterialPointCloud( material_id,  flag)
+
+Sets whether material is drawn as a point cloud or filled triangles
+

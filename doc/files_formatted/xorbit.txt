@@ -1,0 +1,7 @@
+#title XOrBit [RCBasic Doc]
+#header Function XOrBit(a, b)
+
+Returns the value of the bitwise XOR operation on the operands A and B
+
+#ref OrBit AndBit
+

@@ -1,0 +1,5 @@
+#title SetTerrainLODDistance [RCBasic Doc]
+#header Sub SetTerrainLODDistance( actor, LOD, distance )
+
+Override the default generation of distance thresholds. 
+

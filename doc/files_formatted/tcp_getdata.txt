@@ -1,0 +1,5 @@
+#title TCP_GetData [RCBasic Doc]
+#header Function TCP_GetData(socket, numBytes, ByRef sData$)
+
+Reads a given number of bytes from a socket
+

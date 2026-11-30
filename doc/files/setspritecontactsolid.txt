@@ -1,0 +1,4 @@
+#title SetSpriteContactSolid [RCBasic Doc]
+#header sub SetSpriteContactSolid( contact_id, isSolid )
+
+

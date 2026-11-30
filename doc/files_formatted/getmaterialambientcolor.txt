@@ -1,0 +1,5 @@
+#title GetMaterialAmbientColor [RCBasic Doc]
+#header Function  GetMaterialAmbientColor( material_id)
+
+Returns the ambient color of a material
+

@@ -1,0 +1,8 @@
+#title UseParticleNormalDirection [RCBasic Doc]
+#header Sub  UseParticleNormalDirection( actor,  flag)
+
+Sets whether particle emitter is using vertex normal for direction, or direction specified. 
+
+#ref particleIsUsingNormalDirection
+
+

@@ -1,0 +1,14 @@
+#title GetJointDamping [RCBasic Doc]
+#header Function  GetJointDamping( joint_id)
+
+Returns the damping value for a joint
+
+Used with
+#list ul
+#li Distance Joint
+#li Weld Joint
+#li Wheel Joint
+#/list
+
+#ref SetJointDamping
+

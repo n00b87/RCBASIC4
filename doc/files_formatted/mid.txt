@@ -1,0 +1,5 @@
+#title Mid$ [RCBasic Doc]
+#header Function Mid$(src$, start, n)
+
+Returns a substring n characters long starting at start pos.
+

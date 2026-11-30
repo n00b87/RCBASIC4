@@ -1,0 +1,5 @@
+#title GetSpriteMass [RCBasic Doc]
+#header Function  GetSpriteMass( spr_id)
+
+Returns the total mass of the body. 
+

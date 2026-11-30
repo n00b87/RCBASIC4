@@ -1,0 +1,9 @@
+#title GetJointAngularOffset [RCBasic Doc]
+#header Function  GetJointAngularOffset( joint_id)
+
+Returns the target angular offset
+
+Used with Motor Joint
+
+#ref SetJointAngularOffset
+

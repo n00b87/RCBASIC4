@@ -1,0 +1,5 @@
+#title Int [RCBasic Doc]
+#header Function Int(n)
+
+Returns a number converted to an integer.
+

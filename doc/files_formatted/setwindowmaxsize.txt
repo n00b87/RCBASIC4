@@ -1,0 +1,5 @@
+#title SetWindowMaxSize [RCBasic Doc]
+#header Sub SetWindowMaxSize( w, h)
+
+Sets the max size for a resizable window
+

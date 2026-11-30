@@ -1,0 +1,5 @@
+#title GetActorTransform [RCBasic Doc]
+#header Sub GetActorTransform( actor, matrix )
+
+Stores the actors absolute transformation in the given matrix
+
