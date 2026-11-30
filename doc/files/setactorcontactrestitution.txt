@@ -1,4 +1,4 @@
 #title SetActorContactRestitution [RCBasic Doc]
 #header Sub SetActorContactRestitution(contact_id, restitution)
 
-
+Adjust the restitution between 2 actors in a contact process

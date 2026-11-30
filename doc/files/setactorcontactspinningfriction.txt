@@ -1,4 +1,4 @@
 #title SetActorContactSpinningFriction [RCBasic Doc]
 #header Sub SetActorContactSpinningFriction(contact_id, spin_friction)
 
-
+Adjust the spinning friction between 2 actors in a contact process

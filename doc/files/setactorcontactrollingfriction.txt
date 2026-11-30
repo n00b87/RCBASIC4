@@ -1,4 +1,4 @@
 #title SetActorContactRollingFriction [RCBasic Doc]
 #header Sub SetActorContactRollingFriction(contact_id, roll_friction)
 
-
+Adjust the rolling friction between 2 actors in a contact process

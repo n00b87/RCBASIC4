@@ -1868,54 +1868,6 @@ case FN_GetSpriteShapeOffset: //Sub Procedure
 case FN_GetSpriteWorldCenter: //Sub Procedure
 	rc_getSpriteWorldCenter( GETSPRITEWORLDCENTER_SPR_ID,  &GETSPRITEWORLDCENTER_X,  &GETSPRITEWORLDCENTER_Y );
 	break;
-case FN_CreateSpriteContactProcess: //Number Function
-	 rc_push_num(rc_createSpriteContactProcess( CREATESPRITECONTACTPROCESS_SPRITEA,  CREATESPRITECONTACTPROCESS_SPRITEB ));
-	break;
-case FN_DeleteSpriteContactProcess: //Sub Procedure
-	rc_deleteSpriteContactProcess( DELETESPRITECONTACTPROCESS_CONTACT_ID );
-	break;
-case FN_GetSpriteContactProcess: //Number Function
-	 rc_push_num(rc_getSpriteContactProcess( GETSPRITECONTACTPROCESS_SPRITEA,  GETSPRITECONTACTPROCESS_SPRITEB ));
-	break;
-case FN_SetSpriteContactFriction: //Sub Procedure
-	rc_setSpriteContactFriction( SETSPRITECONTACTFRICTION_CONTACT_ID,  SETSPRITECONTACTFRICTION_FRICTION );
-	break;
-case FN_SetSpriteContactRestitution: //Sub Procedure
-	rc_setSpriteContactRestitution( SETSPRITECONTACTRESTITUTION_CONTACT_ID,  SETSPRITECONTACTRESTITUTION_RESTITUTION );
-	break;
-case FN_SetSpriteContactRestitutionThreshold: //Sub Procedure
-	rc_setSpriteContactRestitutionThreshold( SETSPRITECONTACTRESTITUTIONTHRESHOLD_CONTACT_ID,  SETSPRITECONTACTRESTITUTIONTHRESHOLD_RESTITUTION_THRESHOLD );
-	break;
-case FN_SetSpriteContactTangentSpeed: //Sub Procedure
-	rc_setSpriteContactTangentSpeed( SETSPRITECONTACTTANGENTSPEED_CONTACT_ID,  SETSPRITECONTACTTANGENTSPEED_TANGENT_SPEED );
-	break;
-case FN_SetSpriteContactSolid: //Sub Procedure
-	rc_setSpriteContactSolid( SETSPRITECONTACTSOLID_CONTACT_ID,  SETSPRITECONTACTSOLID_ISSOLID );
-	break;
-case FN_GetSpriteContactFriction: //Number Function
-	 rc_push_num(rc_getSpriteContactFriction( GETSPRITECONTACTFRICTION_CONTACT_ID ));
-	break;
-case FN_GetSpriteContactRestitution: //Number Function
-	 rc_push_num(rc_getSpriteContactRestitution( GETSPRITECONTACTRESTITUTION_CONTACT_ID ));
-	break;
-case FN_GetSpriteContactRestitutionThreshold: //Number Function
-	 rc_push_num(rc_getSpriteContactRestitutionThreshold( GETSPRITECONTACTRESTITUTIONTHRESHOLD_CONTACT_ID ));
-	break;
-case FN_GetSpriteContactTangentSpeed: //Number Function
-	 rc_push_num(rc_getSpriteContactTangentSpeed( GETSPRITECONTACTTANGENTSPEED_CONTACT_ID ));
-	break;
-case FN_GetSpriteContactSolid: //Number Function
-	 rc_push_num(rc_getSpriteContactSolid( GETSPRITECONTACTSOLID_CONTACT_ID ));
-	break;
-case FN_ResetSpriteContactFriction: //Sub Procedure
-	rc_resetSpriteContactFriction( RESETSPRITECONTACTFRICTION_CONTACT_ID );
-	break;
-case FN_ResetSpriteContactRestitution: //Sub Procedure
-	rc_resetSpriteContactRestitution( RESETSPRITECONTACTRESTITUTION_CONTACT_ID );
-	break;
-case FN_ResetSpriteContactRestitutionThreshold: //Sub Procedure
-	rc_resetSpriteContactRestitutionThreshold( RESETSPRITECONTACTRESTITUTIONTHRESHOLD_CONTACT_ID );
-	break;
 case FN_createDistanceJoint: //Number Function
 	 rc_push_num(rc_createDistanceJoint( CREATEDISTANCEJOINT_SPRITEA,  CREATEDISTANCEJOINT_SPRITEB,  CREATEDISTANCEJOINT_AX,  CREATEDISTANCEJOINT_AY,  CREATEDISTANCEJOINT_BX,  CREATEDISTANCEJOINT_BY,  CREATEDISTANCEJOINT_COLLIDE_CONNECT ));
 	break;
@@ -2731,69 +2683,6 @@ case FN_GetActorPushVelocityInLocalPoint: //Sub Procedure
 	break;
 case FN_SetActorPushVelocity: //Sub Procedure
 	rc_setActorPushVelocity( SETACTORPUSHVELOCITY_ACTOR,  SETACTORPUSHVELOCITY_X,  SETACTORPUSHVELOCITY_Y,  SETACTORPUSHVELOCITY_Z );
-	break;
-case FN_CreateActorContactProcess: //Number Function
-	 rc_push_num(rc_createActorContactProcess( CREATEACTORCONTACTPROCESS_ACTORA,  CREATEACTORCONTACTPROCESS_ACTORB ));
-	break;
-case FN_DeleteActorContactProcess: //Sub Procedure
-	rc_deleteActorContactProcess( DELETEACTORCONTACTPROCESS_CONTACT_ID );
-	break;
-case FN_GetActorContactProcess: //Number Function
-	 rc_push_num(rc_getActorContactProcess( GETACTORCONTACTPROCESS_ACTORA,  GETACTORCONTACTPROCESS_ACTORB ));
-	break;
-case FN_SetActorContactImpulse: //Sub Procedure
-	rc_setActorContactImpulse( SETACTORCONTACTIMPULSE_CONTACT_ID,  SETACTORCONTACTIMPULSE_IMPULSE );
-	break;
-case FN_SetActorContactFriction: //Sub Procedure
-	rc_setActorContactFriction( SETACTORCONTACTFRICTION_CONTACT_ID,  SETACTORCONTACTFRICTION_FRICTION );
-	break;
-case FN_SetActorContactRestitution: //Sub Procedure
-	rc_setActorContactRestitution( SETACTORCONTACTRESTITUTION_CONTACT_ID,  SETACTORCONTACTRESTITUTION_RESTITUTION );
-	break;
-case FN_SetActorContactRollingFriction: //Sub Procedure
-	rc_setActorContactRollingFriction( SETACTORCONTACTROLLINGFRICTION_CONTACT_ID,  SETACTORCONTACTROLLINGFRICTION_ROLL_FRICTION );
-	break;
-case FN_SetActorContactSpinningFriction: //Sub Procedure
-	rc_setActorContactSpinningFriction( SETACTORCONTACTSPINNINGFRICTION_CONTACT_ID,  SETACTORCONTACTSPINNINGFRICTION_SPIN_FRICTION );
-	break;
-case FN_SetActorContactERP: //Sub Procedure
-	rc_setActorContactERP( SETACTORCONTACTERP_CONTACT_ID,  SETACTORCONTACTERP_ERP );
-	break;
-case FN_SetActorContactCFM: //Sub Procedure
-	rc_setActorContactCFM( SETACTORCONTACTCFM_CONTACT_ID,  SETACTORCONTACTCFM_CFM );
-	break;
-case FN_SetActorContactFrictionCFM: //Sub Procedure
-	rc_setActorContactFrictionCFM( SETACTORCONTACTFRICTIONCFM_CONTACT_ID,  SETACTORCONTACTFRICTIONCFM_FRICTION_CFM );
-	break;
-case FN_SetActorContactLifeTime: //Sub Procedure
-	rc_setActorContactLifeTime( SETACTORCONTACTLIFETIME_CONTACT_ID,  SETACTORCONTACTLIFETIME_LIFETIME );
-	break;
-case FN_GetActorContactImpulse: //Number Function
-	 rc_push_num(rc_getActorContactImpulse( GETACTORCONTACTIMPULSE_CONTACT_ID ));
-	break;
-case FN_GetActorContactFriction: //Number Function
-	 rc_push_num(rc_getActorContactFriction( GETACTORCONTACTFRICTION_CONTACT_ID ));
-	break;
-case FN_GetActorContactRestitution: //Number Function
-	 rc_push_num(rc_getActorContactRestitution( GETACTORCONTACTRESTITUTION_CONTACT_ID ));
-	break;
-case FN_GetActorContactRollingFriction: //Number Function
-	 rc_push_num(rc_getActorContactRollingFriction( GETACTORCONTACTROLLINGFRICTION_CONTACT_ID ));
-	break;
-case FN_GetActorContactSpinningFriction: //Number Function
-	 rc_push_num(rc_getActorContactSpinningFriction( GETACTORCONTACTSPINNINGFRICTION_CONTACT_ID ));
-	break;
-case FN_GetActorContactERP: //Number Function
-	 rc_push_num(rc_getActorContactERP( GETACTORCONTACTERP_CONTACT_ID ));
-	break;
-case FN_GetActorContactCFM: //Number Function
-	 rc_push_num(rc_getActorContactCFM( GETACTORCONTACTCFM_CONTACT_ID ));
-	break;
-case FN_GetActorContactFrictionCFM: //Number Function
-	 rc_push_num(rc_getActorContactFrictionCFM( GETACTORCONTACTFRICTIONCFM_CONTACT_ID ));
-	break;
-case FN_GetActorContactLifeTime: //Number Function
-	 rc_push_num(rc_getActorContactLifeTime( GETACTORCONTACTLIFETIME_CONTACT_ID ));
 	break;
 case FN_createPointConstraint: //Number Function
 	 rc_push_num(rc_createPointConstraint(  CREATEPOINTCONSTRAINT_ACTORA,   CREATEPOINTCONSTRAINT_PXA,   CREATEPOINTCONSTRAINT_PYA,   CREATEPOINTCONSTRAINT_PZA ));
