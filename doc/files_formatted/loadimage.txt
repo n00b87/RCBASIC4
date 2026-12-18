@@ -1,0 +1,5 @@
+#title LoadImage [RCBasic Doc]
+#header Function LoadImage( img$ )
+
+Returns an image id for an image loaded into memory
+

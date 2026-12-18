@@ -1,0 +1,5 @@
+#title Line [RCBasic Doc]
+#header Sub Line(x1, y1, x2, y2)
+
+Draws a line
+

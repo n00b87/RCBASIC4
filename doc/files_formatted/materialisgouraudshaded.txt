@@ -1,0 +1,5 @@
+#title MaterialIsGouraudShaded [RCBasic Doc]
+#header Function  MaterialIsGouraudShaded( material_id )
+
+Returns true if material is set to goraud shading
+

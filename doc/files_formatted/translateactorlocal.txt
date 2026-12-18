@@ -1,0 +1,5 @@
+#title TranslateActorLocal [RCBasic Doc]
+#header Sub TranslateActorLocal( actor, x, y, z )
+
+Moves an actor relative to its current position
+

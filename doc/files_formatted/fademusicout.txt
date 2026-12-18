@@ -1,0 +1,5 @@
+#title FadeMusicOut [RCBasic Doc]
+#header Sub FadeMusicOut(fade_time)
+
+Fades music out
+

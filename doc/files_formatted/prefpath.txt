@@ -1,0 +1,5 @@
+#title PrefPath$ [RCBasic Doc]
+#header Function PrefPath$(org_name$, app_name$)
+
+Returns the preferred path for storing files.
+

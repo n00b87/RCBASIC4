@@ -1,0 +1,5 @@
+#title UDP_GetData [RCBasic Doc]
+#header Function UDP_GetData(socket, ByRef host$, ByRef port, ByRef sData$)
+
+Reads data from a udp socket.
+

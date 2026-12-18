@@ -1,0 +1,5 @@
+#title SetWindowPosition [RCBasic Doc]
+#header Sub SetWindowPosition( x, y )
+
+Sets the position of the window on the display
+

@@ -1,0 +1,7 @@
+#title SetParticleMaxAngle [RCBasic Doc]
+#header Sub  SetParticleMaxAngle( actor,  maxAngle)
+
+Sets the max angle of particle emission
+
+#ref GetParticleMaxAngle
+

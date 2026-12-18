@@ -1,0 +1,5 @@
+#title MessageBox [RCBasic Doc]
+#header Function MessageBox(title$, msg$)
+
+Displays a message box
+

@@ -1,0 +1,5 @@
+#title SwapMatrixRow [RCBasic Doc]
+#header Function SwapMatrixRow(mA, R1, R2)
+
+Swaps the contents of 2 rows in a matrix
+

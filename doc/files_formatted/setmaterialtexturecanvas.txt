@@ -1,0 +1,6 @@
+#title SetMaterialTextureCanvas [RCBasic Doc]
+#header Sub  SetMaterialTextureCanvas( material_id,  level,  canvas_id)
+
+Sets a material's texture source as a canvas.
+
+

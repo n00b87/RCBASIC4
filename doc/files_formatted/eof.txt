@@ -1,0 +1,5 @@
+#title EOF [RCBasic Doc]
+#header Function EOF(stream)
+
+Returns true when end of file is reached
+

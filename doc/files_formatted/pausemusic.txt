@@ -1,0 +1,7 @@
+#title PauseMusic [RCBasic Doc]
+#header Sub PauseMusic()
+
+Pauses the currently loaded music track. Unlike StopMusic(), paused music can be resumed from its current position.
+
+#ref ResumeMusic StopMusic
+

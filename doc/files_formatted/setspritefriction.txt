@@ -1,0 +1,7 @@
+#title SetSpriteFriction [RCBasic Doc]
+#header Sub SetSpriteFriction( spr_id, friction )
+
+Sets a sprite's friction
+
+#ref GetSpriteFriction
+

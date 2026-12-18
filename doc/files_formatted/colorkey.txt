@@ -1,0 +1,5 @@
+#title ColorKey [RCBasic Doc]
+#header Sub ColorKey(img_id, c)
+
+Sets the color key for an image
+

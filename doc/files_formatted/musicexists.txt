@@ -1,0 +1,5 @@
+#title MusicExists [RCBasic Doc]
+#header Function MusicExists()
+
+Returns true if there is a music track loaded
+

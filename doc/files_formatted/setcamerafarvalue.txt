@@ -1,0 +1,7 @@
+#title SetCameraFarValue [RCBasic Doc]
+#header Sub SetCameraFarValue( zf )
+
+Sets the distance to the camera far plane
+
+#ref GetCameraFarValue
+

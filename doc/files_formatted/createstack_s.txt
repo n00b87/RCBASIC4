@@ -1,0 +1,6 @@
+#title CreateStack_S [RCBasic Doc]
+#header Function CreateStack_S()
+
+Returns a new string stack
+
+

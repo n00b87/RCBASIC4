@@ -1,0 +1,5 @@
+#title HasClipboardText [RCBasic Doc]
+#header Function HasClipboardText()
+
+Returns whether or not there is text in the clipboard.
+

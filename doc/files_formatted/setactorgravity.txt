@@ -1,0 +1,7 @@
+#title SetActorGravity [RCBasic Doc]
+#header Sub SetActorGravity( actor, x, y, z )
+
+Sets the gravity vector of an actor.
+
+#ref SetGravity3D
+

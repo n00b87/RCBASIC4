@@ -1,0 +1,5 @@
+#title CreateMesh [RCBasic Doc]
+#header Function CreateMesh( )
+
+Returns a new mesh
+

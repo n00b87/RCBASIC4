@@ -1,0 +1,4 @@
+#title ResetSpriteContactRestitution [RCBasic Doc]
+#header sub ResetSpriteContactRestitution( contact_id )
+
+

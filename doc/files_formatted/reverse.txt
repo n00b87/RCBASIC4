@@ -1,0 +1,5 @@
+#title Reverse$ [RCBasic Doc]
+#header Function Reverse$(src$)
+
+Returns src$ with the characters in reverse order.
+

@@ -1,0 +1,5 @@
+#title SetImageColorMod [RCBasic Doc]
+#header Sub SetImageColorMod(img_id, c)
+
+Sets the color modulation vlaue for an image
+

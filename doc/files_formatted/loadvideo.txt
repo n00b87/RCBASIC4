@@ -1,0 +1,5 @@
+#title LoadVideo [RCBasic Doc]
+#header Sub LoadVideo(vid$)
+
+Loads a video track
+

@@ -1,0 +1,5 @@
+#title RemoveDir [RCBasic Doc]
+#header Function RemoveDir(p$)
+
+Removes a directory.
+

@@ -1,0 +1,5 @@
+#title Timer [RCBasic Doc]
+#header Function Timer()
+
+Returns the number of milliseconds since the start of the program.
+

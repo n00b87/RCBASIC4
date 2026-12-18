@@ -1,0 +1,5 @@
+#title DrawImage [RCBasic Doc]
+#header Sub DrawImage(img, x, y)
+
+Draws an image on the active canvas
+

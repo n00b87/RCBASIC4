@@ -1,0 +1,7 @@
+#title GetCanvasColorMod [RCBasic Doc]
+#header Function GetCanvasColorMod(c_num)
+
+Returns the color modulation of a canvas
+
+#ref SetCanvasColorMod
+

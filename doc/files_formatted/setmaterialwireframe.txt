@@ -1,0 +1,5 @@
+#title SetMaterialWireframe [RCBasic Doc]
+#header Sub  SetMaterialWireframe( material_id,  flag)
+
+Sets whether a material is draw as unfilled triangles or filled triangles
+

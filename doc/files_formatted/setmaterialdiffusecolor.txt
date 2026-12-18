@@ -1,0 +1,5 @@
+#title SetMaterialDiffuseColor [RCBasic Doc]
+#header Sub  SetMaterialDiffuseColor( material_id,  color)
+
+Set's a material's diffuse color
+

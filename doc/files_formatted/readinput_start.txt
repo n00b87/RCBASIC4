@@ -1,0 +1,5 @@
+#title ReadInput_Start [RCBasic Doc]
+#header Sub ReadInput_Start()
+
+Start reading input from the keyboard.
+

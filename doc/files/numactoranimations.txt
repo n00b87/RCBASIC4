@@ -1,0 +1,6 @@
+#title NumActorAnimations [RCBasic Doc]
+#header function NumActorAnimations( actor )
+
+Returns the number of animations created for an actor
+
+#ref CreateActorAnimation

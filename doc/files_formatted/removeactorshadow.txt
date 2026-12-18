@@ -1,0 +1,7 @@
+#title RemoveActorShadow [RCBasic Doc]
+#header Sub RemoveActorShadow( actor )
+
+Stops shadow casting on an actor
+
+#ref AddActorShadow
+

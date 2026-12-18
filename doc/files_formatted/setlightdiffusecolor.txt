@@ -1,0 +1,5 @@
+#title SetLightDiffuseColor [RCBasic Doc]
+#header Sub SetLightDiffuseColor( actor, color )
+
+Sets a light's diffuse color
+

@@ -1,0 +1,5 @@
+#title SetMaterialFog [RCBasic Doc]
+#header Sub  SetMaterialFog( material_id,  flag)
+
+Enables or disables fog
+

@@ -1,0 +1,5 @@
+#title Insert$ [RCBasic Doc]
+#header Function Insert$(src$, tgt$, pos)
+
+Returns a string containing str_to_insert$ inserted into src$ at a given position
+

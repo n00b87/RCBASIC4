@@ -1,0 +1,5 @@
+#title PlaySoundTimed [RCBasic Doc]
+#header Sub PlaySoundTimed(slot, channel, loops, ms)
+
+Plays sound for a given number of loops until the given number of milliseconds is reached.
+

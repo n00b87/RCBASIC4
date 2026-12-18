@@ -1,0 +1,5 @@
+#title DimMatrix [RCBasic Doc]
+#header Function DimMatrix(m_rows, m_cols)
+
+Returns a new matrix
+

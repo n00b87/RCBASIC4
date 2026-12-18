@@ -1,0 +1,5 @@
+#title JoystickIsHaptic [RCBasic Doc]
+#header Function JoystickIsHaptic(joy_num)
+
+Returns true if joystick has the ability to rumble.
+

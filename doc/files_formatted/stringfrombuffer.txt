@@ -1,0 +1,5 @@
+#title StringFromBuffer$ [RCBasic Doc]
+#header Function StringFromBuffer$(ByRef buffer, buffer_size)
+
+Returns a string generated from the character values stored in the buffer
+

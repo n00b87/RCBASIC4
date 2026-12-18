@@ -43,6 +43,14 @@ void rc_deleteActorAnimation(int actor, int animation)
 	rc_actor[actor].deleted_animation.push_back(animation);
 }
 
+int rc_numActorAnimations(int actor)
+{
+    if(actor < 0 || actor >= rc_actor.size())
+        return 0;
+
+    return rc_actor[actor].animation.size() - rc_actor[actor].deleted_animation.size();
+}
+
 void rc_setActorAnimation(int actor, int animation, int num_loops)
 {
     if(actor < 0 || actor >= rc_actor.size())

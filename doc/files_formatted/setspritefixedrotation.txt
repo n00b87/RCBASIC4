@@ -1,0 +1,7 @@
+#title SetSpriteFixedRotation [RCBasic Doc]
+#header Sub SetSpriteFixedRotation( spr_id,  flag )
+
+Prevents sprite from being rotated by any forces applied to it
+
+#ref spriteIsFixedRotation
+

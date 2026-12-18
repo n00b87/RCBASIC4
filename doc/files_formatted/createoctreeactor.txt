@@ -1,0 +1,9 @@
+#title CreateOctreeActor [RCBasic Doc]
+#header Function CreateOctreeActor( mesh )
+
+Returns a mesh actor optimized for large objects (such as levels)
+
+#ref CreateMesh LoadMesh
+<br>
+#ref CreateAnimatedActor CreateCubeActor CreateSphereActor CreateWaterActor CreateLightActor CreateBillboardActor CreateTerrainActor
+

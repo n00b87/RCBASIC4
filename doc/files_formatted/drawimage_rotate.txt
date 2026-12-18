@@ -1,0 +1,5 @@
+#title DrawImage_Rotate [RCBasic Doc]
+#header Sub DrawImage_Rotate(slot, x, y, angle)
+
+Draws an image to the current canvas rotated by a given angle.
+

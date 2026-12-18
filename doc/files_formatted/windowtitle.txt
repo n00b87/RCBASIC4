@@ -1,0 +1,7 @@
+#title WindowTitle$ [RCBasic Doc]
+#header Function WindowTitle$( )
+
+Returns the window title
+
+#ref SetWindowTitle
+

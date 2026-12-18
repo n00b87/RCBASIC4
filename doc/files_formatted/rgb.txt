@@ -1,0 +1,5 @@
+#title RGB [RCBasic Doc]
+#header Function RGB(r,g,b)
+
+Returns a 32-bit color value.
+

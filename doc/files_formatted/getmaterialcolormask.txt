@@ -1,0 +1,5 @@
+#title GetMaterialColorMask [RCBasic Doc]
+#header Function  GetMaterialColorMask( material_id)
+
+Returns the color mask for a material
+

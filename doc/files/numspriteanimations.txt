@@ -1,0 +1,6 @@
+#title NumSpriteAnimations [RCBasic Doc]
+#header Function NumSpriteAnimations(sprite)
+
+Returns the number of animations created for a sprite
+
+#ref CreateSpriteAnimation

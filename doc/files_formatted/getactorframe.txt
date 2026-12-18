@@ -1,0 +1,8 @@
+#title GetActorFrame [RCBasic Doc]
+#header Function GetActorFrame(actor)
+
+Returns the current frame number an actor is currently rendering
+
+
+#ref SetActorFrame GetActorAnimationFrame
+

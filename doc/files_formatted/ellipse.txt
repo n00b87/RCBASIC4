@@ -1,0 +1,5 @@
+#title Ellipse [RCBasic Doc]
+#header Sub Ellipse(x,y,rx,ry)
+
+Draws an ellipse on the current canvas.
+

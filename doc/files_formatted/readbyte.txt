@@ -1,0 +1,5 @@
+#title ReadByte [RCBasic Doc]
+#header Function ReadByte(stream)
+
+Reads a byte from a file.
+

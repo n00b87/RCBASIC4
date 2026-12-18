@@ -1,0 +1,5 @@
+#title GetLightSpecularColor [RCBasic Doc]
+#header Function GetLightSpecularColor( actor )
+
+Returns the specular color of a light
+

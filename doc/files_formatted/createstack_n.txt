@@ -1,0 +1,6 @@
+#title CreateStack_N [RCBasic Doc]
+#header Function CreateStack_N( )
+
+Returns a new number stack
+
+

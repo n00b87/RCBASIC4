@@ -1,0 +1,5 @@
+#title GetJoyTrackBall [RCBasic Doc]
+#header Sub GetJoyTrackBall(joy_num, ball, ByRef dx, ByRef dy)
+
+Gets the axis values of a track ball
+

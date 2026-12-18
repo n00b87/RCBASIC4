@@ -1,0 +1,5 @@
+#title Exp [RCBasic Doc]
+#header Function Exp(n)
+
+Returns the exponential function of a number.
+

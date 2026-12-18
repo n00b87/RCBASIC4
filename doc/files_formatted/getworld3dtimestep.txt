@@ -1,0 +1,5 @@
+#title GetWorld3DTimeStep [RCBasic Doc]
+#header Function GetWorld3DTimeStep()
+
+Returns the timestep of the 3d physics simulation
+

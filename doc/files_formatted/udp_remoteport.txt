@@ -1,0 +1,5 @@
+#title UDP_RemotePort [RCBasic Doc]
+#header Function UDP_RemotePort(socket)
+
+Returns the port the socket is connected on.
+

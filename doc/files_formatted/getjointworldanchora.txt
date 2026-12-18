@@ -1,0 +1,9 @@
+#title GetJointWorldAnchorA [RCBasic Doc]
+#header Sub GetJointWorldAnchorA( joint_id,  ByRef  x,  ByRef  y)
+
+Get the anchor point on bodyA in world coordinates. 
+
+Can be used with all joints
+
+#ref GetJointWorldAnchorB
+

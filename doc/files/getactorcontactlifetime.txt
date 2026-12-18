@@ -1,0 +1,4 @@
+#title GetActorContactLifeTime [RCBasic Doc]
+#header Function GetActorContactLifeTime(contact_id)
+
+

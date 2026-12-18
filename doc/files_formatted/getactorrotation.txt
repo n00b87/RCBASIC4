@@ -1,0 +1,7 @@
+#title GetActorRotation [RCBasic Doc]
+#header Sub GetActorRotation( actor, ByRef x, ByRef y, ByRef z )
+
+Gets the actors rotation on each axis
+
+#ref SetActorRotation
+

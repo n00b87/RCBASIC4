@@ -1667,6 +1667,9 @@ case FN_DeleteSpriteAnimation: //Sub Procedure
 case FN_GetSpriteAnimationSource: //Number Function
 	 rc_push_num(rc_getSpriteAnimationSource( GETSPRITEANIMATIONSOURCE_SPRITE,  GETSPRITEANIMATIONSOURCE_ANIMATION ));
 	break;
+case FN_NumSpriteAnimations: //Number Function
+	 rc_push_num(rc_numSpriteAnimations( NUMSPRITEANIMATIONS_SPRITE ));
+	break;
 case FN_getSpriteCenter: //Sub Procedure
 	rc_getSpriteCenter( GETSPRITECENTER_SPR_ID,  &GETSPRITECENTER_X,  &GETSPRITECENTER_Y );
 	break;
@@ -2389,6 +2392,9 @@ case FN_GetActorBoneAbsoluteTranform: //Number Function
 	break;
 case FN_UpdateActorAnimation: //Sub Procedure
 	rc_updateActorAnimation( UPDATEACTORANIMATION_ACTOR );
+	break;
+case FN_NumActorAnimations: //Number Function
+	 rc_push_num(rc_numActorAnimations( NUMACTORANIMATIONS_ACTOR ));
 	break;
 case FN_SetGravity3D: //Sub Procedure
 	rc_setGravity3D( SETGRAVITY3D_X,  SETGRAVITY3D_Y,  SETGRAVITY3D_Z );

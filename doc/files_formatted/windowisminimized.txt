@@ -1,0 +1,5 @@
+#title WindowIsMinimized [RCBasic Doc]
+#header Function WindowIsMinimized()
+
+Returns true if the window is minimized, otherwise it will return false.
+

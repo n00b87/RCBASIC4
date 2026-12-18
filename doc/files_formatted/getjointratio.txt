@@ -1,0 +1,13 @@
+#title GetJointRatio [RCBasic Doc]
+#header Function  GetJointRatio( joint_id)
+
+Returns the gear/pulley ratio
+
+Used with
+#list ul
+#li Gear Joint
+#li Pulley Joint
+#/list
+
+#ref SetJointRatio
+

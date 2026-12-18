@@ -1,0 +1,8 @@
+#title GetMaterialBlendFactor [RCBasic Doc]
+#header Function  GetMaterialBlendFactor( material_id)
+
+Returns a materials blend factor
+
+
+ 
+

@@ -1,0 +1,4 @@
+#title GetSpriteContactProcess [RCBasic Doc]
+#header function GetSpriteContactProcess( spriteA, spriteB )
+
+

@@ -1,0 +1,5 @@
+#title ReplaceSubstr$ [RCBasic Doc]
+#header Function ReplaceSubstr$(src$, rpc$, pos)
+
+Overwrites the characters at the given position in src$ with rpc$.
+

@@ -1,0 +1,5 @@
+#title DirExists [RCBasic Doc]
+#header Function DirExists(p$)
+
+Returns true if a directory exists and false if not
+

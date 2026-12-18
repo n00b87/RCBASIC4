@@ -1,0 +1,5 @@
+#title Acos [RCBasic Doc]
+#header Function Acos(n)
+
+Returns the Arcosine of n
+

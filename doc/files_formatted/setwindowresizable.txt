@@ -1,0 +1,5 @@
+#title SetWindowResizable [RCBasic Doc]
+#header Sub SetWindowResizable( flag )
+
+Sets whether or not a window is resizable
+

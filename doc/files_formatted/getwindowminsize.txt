@@ -1,0 +1,5 @@
+#title GetWindowMinSize [RCBasic Doc]
+#header Sub GetWindowMinSize( ByRef w, ByRef h)
+
+Gets the minimum size of the window.
+

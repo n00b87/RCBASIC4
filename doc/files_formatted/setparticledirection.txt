@@ -1,0 +1,8 @@
+#title SetParticleDirection [RCBasic Doc]
+#header Sub  SetParticleDirection( actor,  x,  y,  z)
+
+Sets the direction of a particle emitter
+
+#ref GetParticleDirection
+
+

@@ -1,0 +1,5 @@
+#title GetMusicVolume [RCBasic Doc]
+#header Function GetMusicVolume()
+
+Returns the music track's volume
+

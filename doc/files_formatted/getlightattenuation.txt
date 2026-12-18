@@ -1,0 +1,5 @@
+#title GetLightAttenuation [RCBasic Doc]
+#header Sub GetLightAttenuation( actor, ByRef constant, ByRef linear, ByRef quadratic)
+
+Gets the strength of the light
+

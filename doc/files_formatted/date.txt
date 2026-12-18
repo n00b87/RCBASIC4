@@ -1,0 +1,5 @@
+#title Date$ [RCBasic Doc]
+#header Function Date$()
+
+Returns the date in "MM-DD-YYYY" format
+

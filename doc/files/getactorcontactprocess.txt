@@ -1,0 +1,4 @@
+#title GetActorContactProcess [RCBasic Doc]
+#header Function GetActorContactProcess(actorA, actorB)
+
+

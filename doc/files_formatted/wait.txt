@@ -1,0 +1,5 @@
+#title Wait [RCBasic Doc]
+#header Sub Wait(m_sec)
+
+Halts execution of a program for a given number of milliseconds.
+

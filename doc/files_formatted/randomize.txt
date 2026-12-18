@@ -1,0 +1,5 @@
+#title Randomize [RCBasic Doc]
+#header Function Randomize(n)
+
+Seeds the random number generator
+

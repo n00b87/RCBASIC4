@@ -1,0 +1,7 @@
+#title ArrayDim [RCBasic Doc]
+#header Function ArrayDim(ByRef id)
+
+Returns the number of dimensions in an array
+
+#ref ArrayCopy ArrayFill ArraySize
+

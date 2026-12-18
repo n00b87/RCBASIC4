@@ -1,0 +1,5 @@
+#title GetImageSize [RCBasic Doc]
+#header Sub GetImageSize(slot, ByRef w, ByRef h)
+
+Gets the Size of an image
+

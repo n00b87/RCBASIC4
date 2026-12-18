@@ -1,0 +1,7 @@
+#title CreateSphereActor [RCBasic Doc]
+#header Function CreateSphereActor( radius )
+
+Returns an actor composed of a sphere mesh
+
+#ref CreateAnimatedActor CreateOctreeActor CreateBillboardActor CreateWaterActor CreateLightActor CreateCubeActor CreateTerrainActor
+

@@ -1,0 +1,5 @@
+#title Rtrim$ [RCBasic Doc]
+#header Function Rtrim$(src$)
+
+Returns src$ with all the spaces after the last non-space character removed.
+

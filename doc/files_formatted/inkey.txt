@@ -1,0 +1,5 @@
+#title InKey [RCBasic Doc]
+#header Function InKey()
+
+Returns the character value of the key that was pressed.
+

@@ -1,0 +1,5 @@
+#title GetConstraintActorA [RCBasic Doc]
+#header Function  GetConstraintActorA( constraint_id)
+
+Returns the first actor in a constraint
+

@@ -1,0 +1,5 @@
+#title JoyAxis [RCBasic Doc]
+#header Function JoyAxis(joy_num, joy_axis)
+
+Returns the value of an axis on a joystick.
+

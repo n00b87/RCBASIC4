@@ -1,0 +1,5 @@
+#title GetVideoPosition [RCBasic Doc]
+#header Function GetVideoPosition()
+
+Returns the current position in the video playback.
+

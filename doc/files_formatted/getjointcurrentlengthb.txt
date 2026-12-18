@@ -1,0 +1,9 @@
+#title GetJointCurrentLengthB [RCBasic Doc]
+#header Function  GetJointCurrentLengthB( joint_id)
+
+Return the current length of the segment attached to bodyB. 
+
+Used with Pulley Joint
+
+#ref GetJointCurrentLengthA
+

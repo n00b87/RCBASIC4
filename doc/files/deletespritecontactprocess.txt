@@ -1,0 +1,4 @@
+#title DeleteSpriteContactProcess [RCBasic Doc]
+#header sub DeleteSpriteContactProcess( contact_id )
+
+

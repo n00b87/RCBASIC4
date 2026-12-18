@@ -1,0 +1,5 @@
+#title SetWindowSize [RCBasic Doc]
+#header Sub SetWindowSize( w, h )
+
+Sets the size of a window
+

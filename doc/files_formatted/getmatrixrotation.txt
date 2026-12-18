@@ -1,0 +1,8 @@
+#title GetMatrixRotation [RCBasic Doc]
+#header Sub GetMatrixRotation( mA, ByRef x, ByRef y, ByRef z)
+
+Gets the rotation vector of a matrix
+
+#ref SetMatrixRotation
+ 
+

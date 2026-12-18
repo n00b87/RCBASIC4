@@ -1,0 +1,10 @@
+#title SetParticleMinLife [RCBasic Doc]
+#header Sub  SetParticleMinLife( actor,  minLife)
+
+Set the min life of particles
+
+Note: minLife is in milliseconds
+
+#ref SetParticleMinLife
+
+

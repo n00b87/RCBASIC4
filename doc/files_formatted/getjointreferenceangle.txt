@@ -1,0 +1,11 @@
+#title GetJointReferenceAngle [RCBasic Doc]
+#header Function  GetJointReferenceAngle( joint_id)
+
+Returns the reference angle. 
+
+Used with
+#list ul
+#li Prismatic Joint
+#li Revolute Joint
+#/list
+

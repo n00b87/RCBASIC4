@@ -1,0 +1,5 @@
+#title UDP_CloseSocket [RCBasic Doc]
+#header Sub UDP_CloseSocket(socket)
+
+Closes a UDP Socket
+

@@ -1,0 +1,5 @@
+#title Round [RCBasic Doc]
+#header Function Round(n)
+
+Rounds n to the nearest whole number.
+

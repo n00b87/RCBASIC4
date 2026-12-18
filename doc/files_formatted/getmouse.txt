@@ -1,0 +1,7 @@
+#title GetMouse [RCBasic Doc]
+#header Sub GetMouse(ByRef x, ByRef y, ByRef mb1, ByRef mb2, ByRef mb3)
+
+Gets the mouse position and button state local to the graphics window
+
+#ref GetGlobalMouse MouseX MouseY MouseButton
+

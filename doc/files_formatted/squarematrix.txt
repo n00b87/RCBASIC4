@@ -1,0 +1,5 @@
+#title SquareMatrix [RCBasic Doc]
+#header Function SquareMatrix(mA, mB)
+
+Stores the square of matrix mA in the matrix mB
+

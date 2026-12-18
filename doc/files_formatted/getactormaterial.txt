@@ -1,0 +1,7 @@
+#title GetActorMaterial [RCBasic Doc]
+#header Function  GetActorMaterial( actor,  material_num)
+
+Returns an actor's material id.
+
+Actor's can have multiple materials but generally you want material 0 for most Actor's.
+

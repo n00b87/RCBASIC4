@@ -1,0 +1,5 @@
+#title NumJoyButtons [RCBasic Doc]
+#header Function NumJoyButtons(joy_num)
+
+Returns the number of buttons on a joystick
+

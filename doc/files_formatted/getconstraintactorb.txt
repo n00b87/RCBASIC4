@@ -1,0 +1,5 @@
+#title GetConstraintActorB [RCBasic Doc]
+#header Function  GetConstraintActorB( constraint_id)
+
+Returns the second actor in a constraint
+

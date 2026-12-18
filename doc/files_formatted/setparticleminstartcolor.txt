@@ -1,0 +1,8 @@
+#title SetParticleMinStartColor [RCBasic Doc]
+#header Sub  SetParticleMinStartColor( actor,  color)
+
+Sets the min start color for particles
+
+#ref GetParticleMinStartColor
+
+

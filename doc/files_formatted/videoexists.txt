@@ -1,0 +1,5 @@
+#title VideoExists [RCBasic Doc]
+#header Function VideoExists()
+
+Returns true if there is a video loaded
+

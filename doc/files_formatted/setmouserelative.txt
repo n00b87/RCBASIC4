@@ -1,0 +1,5 @@
+#title SetMouseRelative [RCBasic Doc]
+#header Sub SetMouseRelative(flag)
+
+Constrains the mouse to the window
+

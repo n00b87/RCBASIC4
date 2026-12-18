@@ -1,0 +1,5 @@
+#title GetLightDiffuseColor [RCBasic Doc]
+#header Function GetLightDiffuseColor( actor )
+
+Returns the diffuse color of the light
+

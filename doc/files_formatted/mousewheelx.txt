@@ -1,0 +1,5 @@
+#title MouseWheelX [RCBasic Doc]
+#header Function MouseWheelX()
+
+Returns the value of the x axis on the mouse wheel
+

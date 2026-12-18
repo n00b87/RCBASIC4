@@ -1,0 +1,4 @@
+#title GetActorContactFriction [RCBasic Doc]
+#header Function GetActorContactFriction(contact_id)
+
+

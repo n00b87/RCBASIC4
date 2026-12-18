@@ -1,0 +1,4 @@
+#title GetActorContactFrictionCFM [RCBasic Doc]
+#header Function GetActorContactFrictionCFM(contact_id)
+
+

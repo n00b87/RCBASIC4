@@ -1,0 +1,5 @@
+#title LoadMusic [RCBasic Doc]
+#header Sub LoadMusic(music_file$)
+
+Loads a music track
+

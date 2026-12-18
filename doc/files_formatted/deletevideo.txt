@@ -1,0 +1,5 @@
+#title DeleteVideo [RCBasic Doc]
+#header Sub DeleteVideo()
+
+Removes the current video track from memory
+

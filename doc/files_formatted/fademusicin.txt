@@ -1,0 +1,5 @@
+#title FadeMusicIn [RCBasic Doc]
+#header Sub FadeMusicIn(fade_time, loops)
+
+Fades music in
+

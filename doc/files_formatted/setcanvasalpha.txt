@@ -1,0 +1,5 @@
+#title SetCanvasAlpha [RCBasic Doc]
+#header Sub SetCanvasAlpha(c_num, a)
+
+Sets the alpha blending value for a canvas
+

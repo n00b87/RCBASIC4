@@ -1,0 +1,10 @@
+#title SetParticleMaxLife [RCBasic Doc]
+#header Sub  SetParticleMaxLife( actor,  maxLife)
+
+Sets the max life of the particle emission
+
+Note: maxLife is in milliseconds
+
+#ref GetParticleMaxLife
+
+

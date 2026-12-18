@@ -1,0 +1,4 @@
+#title SetActorContactFriction [RCBasic Doc]
+#header Sub SetActorContactFriction(contact_id, friction)
+
+

@@ -1,0 +1,5 @@
+#title SetWindowFullscreen [RCBasic Doc]
+#header Sub SetWindowFullscreen( flag)
+
+You will never guess what this does
+

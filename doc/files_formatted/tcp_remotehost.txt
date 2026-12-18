@@ -1,0 +1,5 @@
+#title TCP_RemoteHost [RCBasic Doc]
+#header Function TCP_RemoteHost(socket)
+
+Returns the destination host address
+

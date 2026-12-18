@@ -1,0 +1,7 @@
+#title ResumeVideo [RCBasic Doc]
+#header Sub ResumeVideo()
+
+Resumes the video
+
+#ref PauseVideo
+

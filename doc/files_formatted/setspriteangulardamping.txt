@@ -1,0 +1,7 @@
+#title SetSpriteAngularDamping [RCBasic Doc]
+#header Sub SetSpriteAngularDamping( spr_id,   angularDamping)
+
+Sets a sprite's angular damping
+
+#ref GetSpriteAngularDamping
+

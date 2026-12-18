@@ -1,0 +1,5 @@
+#title NumSoundChannels [RCBasic Doc]
+#header Function NumSoundChannels()
+
+Returns the number of sound channels available
+

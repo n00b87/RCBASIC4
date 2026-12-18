@@ -1,0 +1,5 @@
+#title Chr$ [RCBasic Doc]
+#header Function Chr$(n)
+
+Returns the character with the matching ASCII value n.
+

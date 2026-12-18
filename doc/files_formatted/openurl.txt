@@ -1,0 +1,5 @@
+#title OpenURL [RCBasic Doc]
+#header Function OpenURL(url$)
+
+Opens a URL in the internet browser 
+

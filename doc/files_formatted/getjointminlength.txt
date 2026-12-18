@@ -1,0 +1,9 @@
+#title GetJointMinLength [RCBasic Doc]
+#header Function  GetJointMinLength( joint_id)
+
+Returns the minimum length
+
+Used with Distance Joint
+
+#ref GetJointMaxLength
+

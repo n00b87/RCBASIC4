@@ -1,0 +1,5 @@
+#title MaterialIsNormalized [RCBasic Doc]
+#header Function  MaterialIsNormalized( material_id )
+
+Returns true if material has normalized normals
+

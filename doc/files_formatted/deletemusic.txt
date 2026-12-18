@@ -1,0 +1,5 @@
+#title DeleteMusic [RCBasic Doc]
+#header Sub DeleteMusic()
+
+Removes the current music track from memory
+

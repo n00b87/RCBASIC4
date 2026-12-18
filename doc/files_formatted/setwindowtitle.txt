@@ -1,0 +1,5 @@
+#title SetWindowTitle [RCBasic Doc]
+#header Sub SetWindowTitle( title$ )
+
+Sets the title of the window
+

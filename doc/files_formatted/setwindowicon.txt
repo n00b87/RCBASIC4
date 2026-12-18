@@ -1,0 +1,5 @@
+#title SetWindowIcon [RCBasic Doc]
+#header Sub SetWindowIcon( img )
+
+Sets the icon that is displayed on the window border
+

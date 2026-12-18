@@ -1,0 +1,4 @@
+#title GetSpriteContactRestitutionThreshold [RCBasic Doc]
+#header function GetSpriteContactRestitutionThreshold( contact_id )
+
+

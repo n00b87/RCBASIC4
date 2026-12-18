@@ -1,0 +1,5 @@
+#title TCP_CloseSocket [RCBasic Doc]
+#header Sub TCP_CloseSocket(socket)
+
+Closes a socket
+

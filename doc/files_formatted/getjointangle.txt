@@ -1,0 +1,11 @@
+#title GetJointAngle [RCBasic Doc]
+#header Function  GetJointAngle( joint_id)
+
+Returns the current joint angle 
+
+Used with
+#list ul
+#li Revolute Joint
+#li Wheel Joint
+#/list
+

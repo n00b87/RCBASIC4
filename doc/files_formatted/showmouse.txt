@@ -1,0 +1,5 @@
+#title ShowMouse [RCBasic Doc]
+#header Sub ShowMouse()
+
+Sets the mouse cursor visible
+

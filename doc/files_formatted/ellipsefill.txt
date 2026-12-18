@@ -1,0 +1,5 @@
+#title EllipseFill [RCBasic Doc]
+#header Sub EllipseFill(x,y,rx,ry)
+
+Draws a filled ellipse on the current canvas.
+

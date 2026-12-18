@@ -1,0 +1,5 @@
+#title TCP_OpenSocket [RCBasic Doc]
+#header Function TCP_OpenSocket(host$, port)
+
+Opens a socket to talk to host$ on the given port
+

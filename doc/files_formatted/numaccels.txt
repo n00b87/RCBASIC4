@@ -1,0 +1,5 @@
+#title NumAccels [RCBasic Doc]
+#header Function NumAccels()
+
+Returns the number of accelerometer sensors detected
+

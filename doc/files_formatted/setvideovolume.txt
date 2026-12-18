@@ -1,0 +1,5 @@
+#title SetVideoVolume [RCBasic Doc]
+#header Sub SetVideoVolume( vol )
+
+Sets the volume of the video track
+

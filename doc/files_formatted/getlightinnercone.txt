@@ -1,0 +1,5 @@
+#title GetLightInnerCone [RCBasic Doc]
+#header Function GetLightInnerCone( actor )
+
+Returns the inner cone of a spot light
+

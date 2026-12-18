@@ -1,0 +1,7 @@
+#title SetEnv [RCBasic Doc]
+#header Sub SetEnv(var$, value$)
+
+Sets the value of an environment variable
+
+#ref Env$
+

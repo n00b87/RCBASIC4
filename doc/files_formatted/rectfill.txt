@@ -1,0 +1,5 @@
+#title RectFill [RCBasic Doc]
+#header Sub RectFill(x, y, w, h)
+
+Draws a filled rectangle on the current canvas.
+

@@ -1,0 +1,7 @@
+#title ResumeSound [RCBasic Doc]
+#header Sub ResumeSound(channel)
+
+Resumes playing sound on the given channel.
+
+#ref PauseSound
+

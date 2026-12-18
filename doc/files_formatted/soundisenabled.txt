@@ -1,0 +1,5 @@
+#title SoundIsEnabled [RCBasic Doc]
+#header Function SoundIsEnabled()
+
+Returns true if the audio subsystem has been initialized.
+

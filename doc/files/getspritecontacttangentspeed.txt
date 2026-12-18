@@ -1,0 +1,4 @@
+#title GetSpriteContactTangentSpeed [RCBasic Doc]
+#header function GetSpriteContactTangentSpeed( contact_id )
+
+

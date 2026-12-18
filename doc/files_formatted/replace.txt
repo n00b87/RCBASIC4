@@ -1,0 +1,5 @@
+#title Replace$ [RCBasic Doc]
+#header Function Replace$(src$, tgt$, rpc$)
+
+Replaces all occurrences of tgt$ with rpc$.
+

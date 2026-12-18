@@ -1,0 +1,5 @@
+#title WindowIsVisible [RCBasic Doc]
+#header Function WindowIsVisible()
+
+Returns true if the window is visible, otherwise it returns false.
+

@@ -1,0 +1,5 @@
+#title ClearMatrix [RCBasic Doc]
+#header Sub ClearMatrix(mA)
+
+Sets all elements in a matrix to zero
+

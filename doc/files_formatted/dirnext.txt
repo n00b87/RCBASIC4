@@ -1,0 +1,7 @@
+#title DirNext$ [RCBasic Doc]
+#header Function DirNext$()
+
+Returns the next item in the directory poll
+
+#ref DirFirst$
+

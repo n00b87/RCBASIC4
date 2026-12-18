@@ -1,0 +1,8 @@
+#title SetSpriteRestitution [RCBasic Doc]
+#header Sub SetSpriteRestitution( spr_id, restitution )
+
+Sets the restitution coefficient for a sprite
+
+#ref GetSpriteRestitution
+
+

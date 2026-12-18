@@ -1,0 +1,11 @@
+#title GetJointTranslation [RCBasic Doc]
+#header Function  GetJointTranslation( joint_id)
+
+Returns the current joint translation, usually in meters. 
+
+Used with
+#list ul
+#li Prismatic Joint
+#li Wheel Joint
+#/list
+

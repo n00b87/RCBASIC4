@@ -1,0 +1,5 @@
+#title GetSoundVolume [RCBasic Doc]
+#header Function GetSoundVolume(slot)
+
+Returns the given sounds volume.
+

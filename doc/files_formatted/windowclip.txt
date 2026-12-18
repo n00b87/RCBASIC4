@@ -1,0 +1,7 @@
+#title WindowClip [RCBasic Doc]
+#header Function WindowClip(x, y, w, h)
+
+Returns an image with a portion of the window stored
+
+#ref CanvasClip
+

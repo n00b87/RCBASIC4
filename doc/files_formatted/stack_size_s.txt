@@ -1,0 +1,5 @@
+#title Stack_Size_S [RCBasic Doc]
+#header Function Stack_Size_S( str_stack )
+
+Returns the number of elements on a string stack
+

@@ -68,6 +68,17 @@ void rc_deleteSpriteAnimation(int spr_id, int animation)
 	rc_sprite[spr_id].deleted_animation.push_back(animation);
 }
 
+int rc_numSpriteAnimations( int spr_id )
+{
+    if(spr_id < 0 || spr_id >= rc_sprite.size())
+		return 0;
+
+	if(!rc_sprite[spr_id].active)
+		return 0;
+
+    return rc_sprite[spr_id].animation.size() - rc_sprite[spr_id].deleted_animation.size();
+}
+
 void rc_setSpriteFrame(int spr_id, int frame)
 {
 	if(spr_id < 0 || spr_id >= rc_sprite.size())

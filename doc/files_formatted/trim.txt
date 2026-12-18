@@ -1,0 +1,5 @@
+#title Trim$ [RCBasic Doc]
+#header Function Trim$(src$)
+
+Returns src$ with all leading and trailing spaces removed
+

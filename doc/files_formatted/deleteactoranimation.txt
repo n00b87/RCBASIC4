@@ -1,0 +1,5 @@
+#title DeleteActorAnimation [RCBasic Doc]
+#header Sub DeleteActorAnimation(actor, animation)
+
+Deletes an actor's animation
+

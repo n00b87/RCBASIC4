@@ -1,0 +1,7 @@
+#title Seek [RCBasic Doc]
+#header Function Seek(stream, pos)
+
+Sets the position within a file to read from or write to.
+
+#ref Tell
+

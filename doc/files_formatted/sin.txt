@@ -1,0 +1,5 @@
+#title Sin [RCBasic Doc]
+#header Function Sin(n)
+
+Returns the sine of angle n
+

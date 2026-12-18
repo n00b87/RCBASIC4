@@ -1,0 +1,5 @@
+#title UDP_OpenSocket [RCBasic Doc]
+#header Function UDP_OpenSocket(port)
+
+Opens a UDP socket
+

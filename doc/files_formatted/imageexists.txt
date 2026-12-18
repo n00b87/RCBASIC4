@@ -1,0 +1,5 @@
+#title ImageExists [RCBasic Doc]
+#header Function ImageExists(img)
+
+Returns true if img is associated with an allocated image in memory
+

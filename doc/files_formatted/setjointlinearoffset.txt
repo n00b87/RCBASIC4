@@ -1,0 +1,9 @@
+#title SetJointLinearOffset [RCBasic Doc]
+#header Sub SetJointLinearOffset( joint_id,   x,   y)
+
+Specify a target position offset for the connected bodies relative to each other. 
+
+Used with Motor Joints
+
+#ref GetJointLinearOffset
+

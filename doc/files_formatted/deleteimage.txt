@@ -1,0 +1,5 @@
+#title DeleteImage [RCBasic Doc]
+#header Sub DeleteImage(img)
+
+Removes an image from memory
+

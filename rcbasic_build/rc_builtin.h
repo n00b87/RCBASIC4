@@ -1611,6 +1611,8 @@ void init_embedded_functions()
 	embed_function("GetSpriteAnimationSource", ID_TYPE_FN_NUM);
 	add_embedded_arg("sprite", ID_TYPE_NUM);
 	add_embedded_arg("animation", ID_TYPE_NUM);
+	embed_function("NumSpriteAnimations", ID_TYPE_FN_NUM);
+	add_embedded_arg("sprite", ID_TYPE_NUM);
 	embed_function("getSpriteCenter", ID_TYPE_SUB);
 	add_embedded_arg("spr_id", ID_TYPE_NUM);
 	add_embedded_arg("x", ID_TYPE_BYREF_NUM);
@@ -2435,6 +2437,8 @@ void init_embedded_functions()
 	add_embedded_arg("bone_index", ID_TYPE_NUM);
 	add_embedded_arg("t_matrix", ID_TYPE_NUM);
 	embed_function("UpdateActorAnimation", ID_TYPE_SUB);
+	add_embedded_arg("actor", ID_TYPE_NUM);
+	embed_function("NumActorAnimations", ID_TYPE_FN_NUM);
 	add_embedded_arg("actor", ID_TYPE_NUM);
 	embed_function("SetGravity3D", ID_TYPE_SUB);
 	add_embedded_arg("x", ID_TYPE_NUM);

@@ -1,0 +1,4 @@
+#title SetSpriteContactTangentSpeed [RCBasic Doc]
+#header sub SetSpriteContactTangentSpeed( contact_id, tangent_speed )
+
+

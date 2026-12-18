@@ -1,0 +1,7 @@
+#title Max [RCBasic Doc]
+#header Function Max(a, b)
+
+Returns the highest of two numbers.
+
+#ref Min
+

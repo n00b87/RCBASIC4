@@ -1,0 +1,5 @@
+#title GetGPUInfo$ [RCBasic Doc]
+#header Function GetGPUInfo$()
+
+Returns the GPU Vendor info
+
