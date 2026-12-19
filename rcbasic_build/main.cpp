@@ -1077,7 +1077,7 @@ int main(int argc, char * argv[])
         if(rcbasic_build_debug)
             rcbasic_output_debug_info();
 
-        rcbasic_output_debug_info();
+        //rcbasic_output_debug_info();
 
         fstream f("main.rc_data", fstream::trunc | fstream::out);
         f << max_n_reg << endl;
