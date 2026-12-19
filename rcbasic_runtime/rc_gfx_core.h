@@ -543,7 +543,7 @@ bool manual_render_control = false;
 irr::video::SColor rc_active_color(0,0,0,0);
 irr::video::SColor rc_clear_color(0,0,0,0);
 
-int rc_num_circle_points = 60;
+int rc_num_circle_points = 360;
 
 bool rc_init_events = false;
 bool rc_init_timer = false;
