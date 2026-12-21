@@ -50,7 +50,10 @@ struct rc_shader_material_obj
 {
 	std::string frag_shader;
 	std::string vert_shader;
-	irr::core::array<rc_shader_obj> shader_object;
+	
+	std::string frag_shader_gles;
+	std::string vert_shader_gles;
+irr::core::array<rc_shader_obj> shader_object;
 };
 
 enum E_SHADER_VAR_TYPE
@@ -110,11 +113,14 @@ private:
 
 	irr::scene::ISceneNode* obj_node;
 
+	irr::video::SMaterial current_material;
+
 public:
 	CShader(IrrlichtDevice* device, rc_shader_material_obj shader_material);
 	~CShader();
 
 	virtual void OnSetConstants(video::IMaterialRendererServices* services, s32 userData);
+
 
 	void setObjectNode(irr::scene::ISceneNode* node);
 

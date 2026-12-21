@@ -5061,7 +5061,7 @@ void rcbasic_clean()
     for(int i = 0; i < rc_material.size(); i++)
 	{
 		if(rc_material[i].isFX && rc_material[i].shader != NULL)
-			delete rc_material[i].shader;
+			rc_material[i].shader->drop();
 		rc_material[i].shader = NULL;
 	}
 }
@@ -5191,7 +5191,7 @@ int main(int argc, char * argv[])
     //rc_intern_dirChange("/home/n00b/GameDev/Ambient/Ambient_Project");
 	//rc_intern_dirChange("/home/n00b/GameDev/Ambient/Ambient_Project");
 	//rc_intern_dirChange("/home/n00b/Programs/out/rcbasic/examples/BSP_Map_Demo");
-	rc_intern_dirChange("/home/n00b/Programs/rcbasic/examples/Projector_Demo");
+	rc_intern_dirChange("/home/n00b/Programs/rcbasic/examples/Simple_3D_Platformer");
 	//rc_filename = "main.cbc";
 	//rc_filename = "debug.cbc";
 

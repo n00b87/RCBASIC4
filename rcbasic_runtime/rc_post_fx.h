@@ -15,6 +15,41 @@ using namespace io;
 using namespace gui;
 
 
+// Post effect shaders below are written for desktop OpenGL (GLSL 1.10).
+// GLES2/WebGL1 needs GLSL ES 1.00 shaders with attribute, varying and
+// precision declarations. These helpers supply the GLSL ES versions.
+inline bool rc_postfx_useGLES2(video::IVideoDriver* driver)
+{
+    if(!driver)
+        return false;
+
+    video::E_DRIVER_TYPE dt = driver->getDriverType();
+    return (dt == video::EDT_OGLES2 || dt == video::EDT_WEBGL1);
+}
+
+inline const c8* rc_postfx_gles2_vertex_shader()
+{
+    return
+        "attribute vec3 inVertexPosition;\n"
+        "varying vec2 vTexCoord;\n"
+        "void main(void)\n"
+        "{\n"
+        "    vec2 Position;\n"
+        "    Position.xy = sign(inVertexPosition.xy);\n"
+        "    gl_Position = vec4(Position.xy, 0.0, 1.0);\n"
+        "    vTexCoord = Position.xy * 0.5 + 0.5;\n"
+        "}\n";
+}
+
+inline void rc_postfx_set_render_texture(video::SMaterial& material, u32 layer, video::ITexture* texture)
+{
+    material.setTexture(layer, texture);
+    // WebGL1 cannot sample non-power-of-two textures with REPEAT wrap.
+    material.TextureLayer[layer].TextureWrapU = video::ETC_CLAMP_TO_EDGE;
+    material.TextureLayer[layer].TextureWrapV = video::ETC_CLAMP_TO_EDGE;
+}
+
+
 // DISTORTION
 
 class PPE_Glass_callback: public video::IShaderConstantSetCallBack
@@ -96,13 +131,37 @@ class IPostProcessGlass : public scene::ISceneNode
             video::IVideoDriver* driver = smgr->getVideoDriver();
             video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 
+            const c8* vertShaderPtr = vertShader.c_str();
+            const c8* fragShaderPtr = fragShader.c_str();
+
+            if(rc_postfx_useGLES2(driver))
+            {
+                static stringc fragShaderES =
+                    "precision mediump float;\n"
+                    "uniform float strength;\n"
+                    "varying vec2 vTexCoord;\n"
+                    "uniform sampler2D Texture2;\n"
+                    "uniform sampler2D Texture1;\n"
+                    "void main(void)\n"
+                    "{\n"
+                    "    vec2 offset = texture2D(Texture2, vTexCoord).xy;\n"
+                    "    float d = length(offset);\n"
+                    "    if(d != 0.0) { offset -= 0.5 * d; }\n"
+                    "    offset = offset * strength + vTexCoord;\n"
+                    "    gl_FragColor = texture2D(Texture1, offset);\n"
+                    "}\n";
+
+                vertShaderPtr = rc_postfx_gles2_vertex_shader();
+                fragShaderPtr = fragShaderES.c_str();
+            }
+
                   callback= new PPE_Glass_callback();
                   callback->strength=strength;
 
                   Material.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
                     (
-                           vertShader.c_str(), "main", video::EVST_VS_1_1,
-                           fragShader.c_str(), "main", video::EPST_PS_1_1,
+                           vertShaderPtr, "main", video::EVST_VS_1_1,
+                           fragShaderPtr, "main", video::EPST_PS_1_1,
                            callback, (video::EMT_SOLID)
                     );
                   rt0 = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
@@ -110,8 +169,8 @@ class IPostProcessGlass : public scene::ISceneNode
 
                   Material.Wireframe = false;
                   Material.Lighting = false;
-                  Material.setTexture(0, rt0);
-                  Material.setTexture(1,rt1);
+                  rc_postfx_set_render_texture(Material, 0, rt0);
+                  rc_postfx_set_render_texture(Material, 1, rt1);
         }
 
 
@@ -231,6 +290,33 @@ class IPostProcessColor : public scene::ISceneNode
         video::IVideoDriver* driver = smgr->getVideoDriver();
         video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 
+        const c8* vertShaderPtr = vertToonShader.c_str();
+        const c8* fragShaderPtr = fragToonShader.c_str();
+
+        if(rc_postfx_useGLES2(driver))
+        {
+            static stringc fragToonShaderES =
+                "precision mediump float;\n"
+                "uniform sampler2D texture[2];\n"
+                "varying vec2 vTexCoord;\n"
+                "uniform float saturation;\n"
+                "uniform float coloringStrength;\n"
+                "uniform vec4 coloring;\n"
+                "void main()\n"
+                "{\n"
+                "    vec4 sample = texture2D(texture[0], vTexCoord);\n"
+                "    float sat = saturation / 10.0;\n"
+                "    float hue = coloringStrength / 10.0;\n"
+                "    float greyscale = sample.r * 0.3 + sample.g * 0.49 + sample.b * 0.11;\n"
+                "    sample = (sample * (1.0 - hue)) + coloring / 255.0 * greyscale * hue;\n"
+                "    vec3 color = mix(sample.rgb, vec3(greyscale), sat);\n"
+                "    gl_FragColor = vec4(color, 1.0);\n"
+                "}\n";
+
+            vertShaderPtr = rc_postfx_gles2_vertex_shader();
+            fragShaderPtr = fragToonShaderES.c_str();
+        }
+
         callback= new PPE_Color_callback;
         callback->saturation=data.saturation;
         callback->coloringStrength=data.coloringStrength;
@@ -238,8 +324,8 @@ class IPostProcessColor : public scene::ISceneNode
 
         Material.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
         (
-               vertToonShader.c_str(), "main", video::EVST_VS_1_1,
-               fragToonShader.c_str(), "main", video::EPST_PS_1_1,
+               vertShaderPtr, "main", video::EVST_VS_1_1,
+               fragShaderPtr, "main", video::EPST_PS_1_1,
                callback, (video::EMT_SOLID)
         );
 
@@ -247,7 +333,7 @@ class IPostProcessColor : public scene::ISceneNode
         rt0 = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
         Material.Wireframe = false;
         Material.Lighting = false;
-        Material.setTexture(0,rt0);
+        rc_postfx_set_render_texture(Material, 0, rt0);
     }
 
 
@@ -369,13 +455,59 @@ class IPostProcessRadialBlur : public scene::ISceneNode
         video::IVideoDriver* driver = smgr->getVideoDriver();
         video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 
+        const c8* vertShaderPtr = vertToonShader.c_str();
+        const c8* fragShaderPtr = fragToonShader.c_str();
+
+        if(rc_postfx_useGLES2(driver))
+        {
+            static stringc fragToonShaderES =
+                "precision mediump float;\n"
+                "uniform sampler2D texture[2];\n"
+                "varying vec2 vTexCoord;\n"
+                "uniform float sampleDist;\n"
+                "uniform float sampleStrength;\n"
+                "void main()\n"
+                "{\n"
+                "    vec2 dir = vec2(0.5, 0.5) - vTexCoord;\n"
+                "    float dist = sqrt(dir.x * dir.x + dir.y * dir.y);\n"
+                "    dir = normalize(dir);\n"
+                "    float samples[10];\n"
+                "    samples[0] = -0.08;\n"
+                "    samples[1] = -0.05;\n"
+                "    samples[2] = -0.03;\n"
+                "    samples[3] = -0.02;\n"
+                "    samples[4] = -0.01;\n"
+                "    samples[5] = 0.01;\n"
+                "    samples[6] = 0.02;\n"
+                "    samples[7] = 0.03;\n"
+                "    samples[8] = 0.05;\n"
+                "    samples[9] = 0.08;\n"
+                "    vec4 sample = texture2D(texture[0], vTexCoord);\n"
+                "    vec4 avg = sample;\n"
+                "    vec4 col;\n"
+                "    for (int i = 0; i < 10; i++)\n"
+                "    {\n"
+                "        vec2 tC = min(vec2(0.999, 0.999), max(vec2(0.001, 0.001), vTexCoord + dir * samples[i] * sampleDist));\n"
+                "        col = texture2D(texture[0], tC);\n"
+                "        avg += col;\n"
+                "    }\n"
+                "    avg /= 11.0;\n"
+                "    float t = dist * sampleStrength;\n"
+                "    t = clamp(t, 0.0, 1.0);\n"
+                "    gl_FragColor = mix(sample, avg, t);\n"
+                "}\n";
+
+            vertShaderPtr = rc_postfx_gles2_vertex_shader();
+            fragShaderPtr = fragToonShaderES.c_str();
+        }
+
         callback= new PPE_RadialBlur_callback;
         callback->sampleDist=sampleDist;
         callback->sampleStrength=sampleStrength;
         Material.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
         (
-               vertToonShader.c_str(), "main", video::EVST_VS_1_1,
-               fragToonShader.c_str(), "main", video::EPST_PS_1_1,
+               vertShaderPtr, "main", video::EVST_VS_1_1,
+               fragShaderPtr, "main", video::EPST_PS_1_1,
                callback, (video::EMT_SOLID)
         );
 
@@ -383,7 +515,7 @@ class IPostProcessRadialBlur : public scene::ISceneNode
         rt0 = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
         Material.Wireframe = false;
         Material.Lighting = false;
-        Material.setTexture(0, rt0);
+        rc_postfx_set_render_texture(Material, 0, rt0);
     }
 
 
@@ -514,6 +646,51 @@ public:
         video::IVideoDriver* driver = smgr->getVideoDriver();
         video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 
+        const c8* vertShaderPtr = vertShader.c_str();
+        const c8* fragShaderPtr = fragShader.c_str();
+
+        if(rc_postfx_useGLES2(driver))
+        {
+            static stringc fragShaderES =
+                "precision mediump float;\n"
+                "uniform sampler2D texture[2];\n"
+                "varying vec2 vTexCoord;\n"
+                "uniform float sampleDist;\n"
+                "uniform float strength;\n"
+                "uniform float multiplier;\n"
+                "void main()\n"
+                "{\n"
+                "    vec2 samples[12];\n"
+                "    samples[0] = vTexCoord + sampleDist * vec2(-0.326212, -0.405805);\n"
+                "    samples[1] = vTexCoord + sampleDist * vec2(-0.840144, -0.073580);\n"
+                "    samples[2] = vTexCoord + sampleDist * vec2(-0.695914,  0.457137);\n"
+                "    samples[3] = vTexCoord + sampleDist * vec2(-0.203345,  0.620716);\n"
+                "    samples[4] = vTexCoord + sampleDist * vec2( 0.962340, -0.194983);\n"
+                "    samples[5] = vTexCoord + sampleDist * vec2( 0.473434, -0.480026);\n"
+                "    samples[6] = vTexCoord + sampleDist * vec2( 0.519456,  0.767022);\n"
+                "    samples[7] = vTexCoord + sampleDist * vec2( 0.185461, -0.893124);\n"
+                "    samples[8] = vTexCoord + sampleDist * vec2( 0.507431,  0.064425);\n"
+                "    samples[9] = vTexCoord + sampleDist * vec2( 0.896420,  0.412458);\n"
+                "    samples[10] = vTexCoord + sampleDist * vec2(-0.321940, -0.932615);\n"
+                "    samples[11] = vTexCoord + sampleDist * vec2(-0.791559, -0.597705);\n"
+                "    vec4 sample = texture2D(texture[0], vTexCoord);\n"
+                "    vec4 avg = sample;\n"
+                "    for (int i = 0; i < 12; i++)\n"
+                "    {\n"
+                "        vec2 tC = min(vec2(0.999, 0.999), max(vec2(0.001, 0.001), samples[i]));\n"
+                "        avg += texture2D(texture[0], tC);\n"
+                "    }\n"
+                "    avg /= 13.0;\n"
+                "    avg.r = pow(avg.r, strength);\n"
+                "    avg.g = pow(avg.g, strength);\n"
+                "    avg.b = pow(avg.b, strength);\n"
+                "    gl_FragColor = sample + avg * multiplier;\n"
+                "}\n";
+
+            vertShaderPtr = rc_postfx_gles2_vertex_shader();
+            fragShaderPtr = fragShaderES.c_str();
+        }
+
         callback= new PPE_Bloom_callback();
         callback->sampleDist=data.sampleDist;
         callback->strength=data.strength;
@@ -521,14 +698,14 @@ public:
 
         Material.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
         (
-               vertShader.c_str(), "main", video::EVST_VS_1_1,
-               fragShader.c_str(), "main", video::EPST_PS_1_1,
+               vertShaderPtr, "main", video::EVST_VS_1_1,
+               fragShaderPtr, "main", video::EPST_PS_1_1,
                callback, (video::EMT_SOLID)
         );
         rt0 = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
         Material.Wireframe = false;
         Material.Lighting = false;
-        Material.setTexture(0, rt0);
+        rc_postfx_set_render_texture(Material, 0, rt0);
     }
 
 
@@ -644,12 +821,52 @@ public:
         video::IVideoDriver* driver = smgr->getVideoDriver();
         video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 
+        const c8* vertShaderPtr = vertToonShader.c_str();
+        const c8* fragShaderPtr = fragToonShader.c_str();
+
+        if(rc_postfx_useGLES2(driver))
+        {
+            static stringc fragToonShaderES =
+                "precision mediump float;\n"
+                "uniform sampler2D texture[2];\n"
+                "varying vec2 vTexCoord;\n"
+                "uniform float sampleDist;\n"
+                "void main()\n"
+                "{\n"
+                "    vec2 samples[12];\n"
+                "    samples[0] = vTexCoord + sampleDist * vec2(-0.326212, -0.405805);\n"
+                "    samples[1] = vTexCoord + sampleDist * vec2(-0.840144, -0.073580);\n"
+                "    samples[2] = vTexCoord + sampleDist * vec2(-0.695914,  0.457137);\n"
+                "    samples[3] = vTexCoord + sampleDist * vec2(-0.203345,  0.620716);\n"
+                "    samples[4] = vTexCoord + sampleDist * vec2( 0.962340, -0.194983);\n"
+                "    samples[5] = vTexCoord + sampleDist * vec2( 0.473434, -0.480026);\n"
+                "    samples[6] = vTexCoord + sampleDist * vec2( 0.519456,  0.767022);\n"
+                "    samples[7] = vTexCoord + sampleDist * vec2( 0.185461, -0.893124);\n"
+                "    samples[8] = vTexCoord + sampleDist * vec2( 0.507431,  0.064425);\n"
+                "    samples[9] = vTexCoord + sampleDist * vec2( 0.896420,  0.412458);\n"
+                "    samples[10] = vTexCoord + sampleDist * vec2(-0.321940, -0.932615);\n"
+                "    samples[11] = vTexCoord + sampleDist * vec2(-0.791559, -0.597705);\n"
+                "    vec4 sample = texture2D(texture[0], vTexCoord);\n"
+                "    vec4 avg = sample;\n"
+                "    for (int i = 0; i < 12; i++)\n"
+                "    {\n"
+                "        vec2 tC = min(vec2(0.999, 0.999), max(vec2(0.001, 0.001), samples[i]));\n"
+                "        avg += texture2D(texture[0], tC);\n"
+                "    }\n"
+                "    avg /= 13.0;\n"
+                "    gl_FragColor = avg;\n"
+                "}\n";
+
+            vertShaderPtr = rc_postfx_gles2_vertex_shader();
+            fragShaderPtr = fragToonShaderES.c_str();
+        }
+
         callback= new PPE_Blur_callback;
         callback->sampleDist=sampleDist;
         Material.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
         (
-               vertToonShader.c_str(), "main", video::EVST_VS_1_1,
-               fragToonShader.c_str(), "main", video::EPST_PS_1_1,
+               vertShaderPtr, "main", video::EVST_VS_1_1,
+               fragShaderPtr, "main", video::EPST_PS_1_1,
                callback, (video::EMT_SOLID)
         );
 
@@ -657,7 +874,7 @@ public:
         rt0 = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
         Material.Wireframe = false;
         Material.Lighting = false;
-        Material.setTexture(0, rt0);
+        rc_postfx_set_render_texture(Material, 0, rt0);
     }
 
 
@@ -726,15 +943,34 @@ public:
         "void main()"
         "{"
         "  vec4 col=texture2D(texture[0],vTexCoord);"
-        "   gl_FragColor =vec4(1.0,1.0,1.0,1.0)-col;"
+        "   gl_FragColor =vec4(vec3(1.0,1.0,1.0)-col.rgb,1.0);"
         "}";
         video::IVideoDriver* driver = smgr->getVideoDriver();
         video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 
+        const c8* vertShaderPtr = vertToonShader.c_str();
+        const c8* fragShaderPtr = fragToonShader.c_str();
+
+        if(rc_postfx_useGLES2(driver))
+        {
+            static stringc fragToonShaderES =
+                "precision mediump float;\n"
+                "uniform sampler2D texture[2];\n"
+                "varying vec2 vTexCoord;\n"
+                "void main()\n"
+                "{\n"
+                "    vec4 col = texture2D(texture[0], vTexCoord);\n"
+                "    gl_FragColor = vec4(vec3(1.0, 1.0, 1.0) - col.rgb, 1.0);\n"
+                "}\n";
+
+            vertShaderPtr = rc_postfx_gles2_vertex_shader();
+            fragShaderPtr = fragToonShaderES.c_str();
+        }
+
         Material.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
         (
-               vertToonShader.c_str(), "main", video::EVST_VS_1_1,
-               fragToonShader.c_str(), "main", video::EPST_PS_1_1,
+               vertShaderPtr, "main", video::EVST_VS_1_1,
+               fragShaderPtr, "main", video::EPST_PS_1_1,
                NULL, (video::EMT_SOLID)
         );
 
@@ -742,7 +978,7 @@ public:
         rt0 = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
         Material.Wireframe = false;
         Material.Lighting = false;
-        Material.setTexture(0, rt0);
+        rc_postfx_set_render_texture(Material, 0, rt0);
     }
 
 
@@ -1549,6 +1785,36 @@ int rc_getPostEffectType(int canvas_id)
         return -1;
 
     return rc_canvas[canvas_id].post_effect.type; //type will be -1 if effect has been removed
+}
+
+
+// Render target texture that holds the scene for the active post effect.
+// Returns 0 when no post effect is active or the effect renders into the canvas.
+video::ITexture* rc_postfx_getActiveTargetTexture(int canvas_id)
+{
+    if(canvas_id < 0 || canvas_id >= rc_canvas.size())
+        return 0;
+
+    if(!rc_canvas[canvas_id].post_effect.is_active)
+        return 0;
+
+    switch(rc_canvas[canvas_id].post_effect.type)
+    {
+        case RC_POST_PROCESS_MINERAL:
+            return ((IPostProcessGlass*)rc_canvas[canvas_id].post_effect.object)->rt0;
+        case RC_POST_PROCESS_BLOOM:
+            return ((IPostProcessBloom*)rc_canvas[canvas_id].post_effect.object)->rt0;
+        case RC_POST_PROCESS_BLUR:
+            return ((IPostProcessBlur*)rc_canvas[canvas_id].post_effect.object)->rt0;
+        case RC_POST_PROCESS_COLORIZE:
+            return ((IPostProcessColor*)rc_canvas[canvas_id].post_effect.object)->rt0;
+        case RC_POST_PROCESS_INVERT:
+            return ((IPostProcessInvert*)rc_canvas[canvas_id].post_effect.object)->rt0;
+        case RC_POST_PROCESS_RADIAL_BLUR:
+            return ((IPostProcessRadialBlur*)rc_canvas[canvas_id].post_effect.object)->rt0;
+        default:
+            return 0;
+    }
 }
 
 #endif // RC_POST_FX_H_INCLUDED
