@@ -16,9 +16,12 @@ bool createShaderMaterial(int material_id, int fx_material_type)
 	if(fx_material_type < RC_FX_MATERIAL_BASE_INDEX || fx_material_type >= (RC_FX_MATERIAL_BASE_INDEX + rc_shader_materials.size()))
 		return false;
 
+	if(rc_material[material_id].isFX && rc_material[material_id].shader && rc_material[material_id].fxMatType == fx_material_type)
+		return true;
+
 	if(rc_material[material_id].shader)
 	{
-		delete rc_material[material_id].shader;
+		rc_material[material_id].shader->drop();
 		rc_material[material_id].shader = NULL;
 	}
 
@@ -158,7 +161,7 @@ int rc_createMaterial()
 
 			if(rc_material[i].shader)
 			{
-				delete rc_material[i].shader;
+				rc_material[i].shader->drop();
 				rc_material[i].shader = NULL;
 			}
 
@@ -219,7 +222,7 @@ void rc_deleteMaterial(int material_id)
 		}
 
 		if(rc_material[material_id].shader)
-			delete rc_material[material_id].shader;
+			rc_material[material_id].shader->drop();
 		rc_material[material_id].shader = NULL;
 	}
 
@@ -251,7 +254,13 @@ void rc_setActorMaterial(int actor, int material_num, int material_id)
 				rc_actor[actor].mesh_node->getMaterial(material_num).MaterialType = (video::E_MATERIAL_TYPE)rc_material[material_id].shader->getMaterial();
 				rc_material[material_id].shader->setObjectNode(rc_actor[actor].mesh_node);
 
-				registerSceneNodeForRTT(VideoDriver, rc_actor[actor].mesh_node, rc_material[material_id].shader->getRTTInfo(ERT_VIEW));
+				{
+					S_RTT_Info* rtt_info = rc_material[material_id].shader->getRTTInfo(ERT_VIEW);
+					if(rtt_info)
+						registerSceneNodeForRTT(VideoDriver, rc_actor[actor].mesh_node, rtt_info);
+					else
+						unregisterSceneNodeForRTT(rc_actor[actor].mesh_node);
+				}
 
 				int fx_index = -1;
 				int vacant_index = -1;

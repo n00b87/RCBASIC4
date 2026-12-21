@@ -663,6 +663,14 @@ bool rc_update()
 
                     VideoDriver->setViewPort(irr::core::rect<irr::s32>(0,0,rc_canvas[canvas_id].texture->getSize().Width,rc_canvas[canvas_id].texture->getSize().Height));
 
+                    // Render the RTT view texture for refraction materials.
+                    {
+                        irr::video::ITexture* fx_target = rc_postfx_getActiveTargetTexture(canvas_id);
+                        if(!fx_target)
+                            fx_target = rc_canvas[canvas_id].texture;
+                        rc_fx_renderRTTView(VideoDriver, SceneManager, fx_target, rc_clear_color);
+                    }
+
                     //irr::core::rect viewport(irr::core::position, rc_canvas[i].viewport.dimension);
                     //VideoDriver->setViewPort(viewport);
                     irr::video::SColor current_color = rc_active_color;

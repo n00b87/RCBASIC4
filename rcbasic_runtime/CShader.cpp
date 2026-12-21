@@ -52,18 +52,25 @@ CShader::CShader(IrrlichtDevice* device, rc_shader_material_obj shader_material)
 
 	if(gpu)
 	{
-		//std::cout << "Compiling Shader" << std::endl;
-		//std::cout << shader_material.vert_shader << std::endl << std::endl;
-		//std::cout << shader_material.frag_shader << std::endl << std::endl;
-		p_material = gpu->addHighLevelShaderMaterial(
-			shader_material.vert_shader.c_str(), "vertexMain", video::EVST_VS_4_1,
-			shader_material.frag_shader.c_str(), "pixelMain", video::EPST_PS_4_1,
-			this, video::EMT_SOLID);
+		video::E_DRIVER_TYPE dt = driver->getDriverType();
+		bool useGLES = (dt == video::EDT_OGLES2 || dt == video::EDT_WEBGL1);
 
-		//std::cout << "Result: " << p_material << std::endl;
+		if(useGLES && !shader_material.vert_shader_gles.empty() && !shader_material.frag_shader_gles.empty())
+		{
+			// GLES2 / WebGL1 needs GLSL ES 1.00 shaders.
+			p_material = gpu->addHighLevelShaderMaterial(
+				shader_material.vert_shader_gles.c_str(), "main", video::EVST_VS_2_0,
+				shader_material.frag_shader_gles.c_str(), "main", video::EPST_PS_2_0,
+				this, video::EMT_SOLID);
+		}
+		else
+		{
+			p_material = gpu->addHighLevelShaderMaterial(
+				shader_material.vert_shader.c_str(), "vertexMain", video::EVST_VS_4_1,
+				shader_material.frag_shader.c_str(), "pixelMain", video::EPST_PS_4_1,
+				this, video::EMT_SOLID);
+		}
 	}
-
-
 	for(s32 i=0; i<shader_material.shader_object.size(); i++)
 	{
 		//create new uniform variable
@@ -230,6 +237,65 @@ CShader::CShader(IrrlichtDevice* device, rc_shader_material_obj shader_material)
 	}
 }
 
+static void rc_fx_setGLESConstants(IrrlichtDevice* dev, video::IMaterialRendererServices* services, const video::SMaterial& material)
+{
+	video::IVideoDriver* drv = dev->getVideoDriver();
+	if(!drv)
+		return;
+
+	const core::matrix4 W = drv->getTransform(video::ETS_WORLD);
+	const core::matrix4 V = drv->getTransform(video::ETS_VIEW);
+	const core::matrix4 P = drv->getTransform(video::ETS_PROJECTION);
+
+	core::matrix4 WVP = P * V * W;
+	services->setPixelShaderConstant("uWVPMatrix", WVP.pointer(), 16);
+
+	core::matrix4 WV = V * W;
+	services->setPixelShaderConstant("uWVMatrix", WV.pointer(), 16);
+
+	core::matrix4 N = WV;
+	N.makeInverse();
+	N = N.getTransposed();
+	services->setPixelShaderConstant("uNMatrix", N.pointer(), 16);
+
+	core::matrix4 T = drv->getTransform(video::ETS_TEXTURE_0);
+	services->setPixelShaderConstant("uTMatrix0", T.pointer(), 16);
+
+	// First dynamic light in eye space. This matches gl_LightSource[0].
+	f32 lightPos[4] = { 0.0f, 0.0f, 1.0f, 0.0f };
+	f32 lightAmbient[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+	f32 lightDiffuse[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+	f32 lightSpecular[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+
+	if(drv->getDynamicLightCount() > 0)
+	{
+		const video::SLight& L = drv->getDynamicLight(0);
+		if(L.Type == video::ELT_DIRECTIONAL)
+		{
+			core::vector3df d = -L.Direction;
+			V.rotateVect(d);
+			lightPos[0] = d.X; lightPos[1] = d.Y; lightPos[2] = d.Z; lightPos[3] = 0.0f;
+		}
+		else
+		{
+			core::vector3df p = L.Position;
+			V.transformVect(p);
+			lightPos[0] = p.X; lightPos[1] = p.Y; lightPos[2] = p.Z; lightPos[3] = 1.0f;
+		}
+		lightAmbient[0] = L.AmbientColor.r; lightAmbient[1] = L.AmbientColor.g; lightAmbient[2] = L.AmbientColor.b; lightAmbient[3] = L.AmbientColor.a;
+		lightDiffuse[0] = L.DiffuseColor.r; lightDiffuse[1] = L.DiffuseColor.g; lightDiffuse[2] = L.DiffuseColor.b; lightDiffuse[3] = L.DiffuseColor.a;
+		lightSpecular[0] = L.SpecularColor.r; lightSpecular[1] = L.SpecularColor.g; lightSpecular[2] = L.SpecularColor.b; lightSpecular[3] = L.SpecularColor.a;
+	}
+	services->setPixelShaderConstant("uLightPosition", lightPos, 4);
+	services->setPixelShaderConstant("uLightAmbient", lightAmbient, 4);
+	services->setPixelShaderConstant("uLightDiffuse", lightDiffuse, 4);
+	services->setPixelShaderConstant("uLightSpecular", lightSpecular, 4);
+	video::SColorf matDiffuse(material.DiffuseColor);
+	video::SColorf matSpecular(material.SpecularColor);
+	services->setPixelShaderConstant("uMaterialDiffuse", reinterpret_cast<const f32*>(&matDiffuse), 4);
+	services->setPixelShaderConstant("uMaterialSpecular", reinterpret_cast<const f32*>(&matSpecular), 4);
+}
+
 void CShader::OnSetConstants(video::IMaterialRendererServices* services, s32 userData)
 {
 	for(s32 i=0; i<uniform_variables.size(); i++)
@@ -351,6 +417,10 @@ void CShader::OnSetConstants(video::IMaterialRendererServices* services, s32 use
 
 	}
 
+
+	video::E_DRIVER_TYPE dt = driver->getDriverType();
+	if(dt == video::EDT_OGLES2 || dt == video::EDT_WEBGL1)
+		rc_fx_setGLESConstants(dev, services, current_material);
 }
 
 void CShader::setObjectNode(irr::scene::ISceneNode* node)

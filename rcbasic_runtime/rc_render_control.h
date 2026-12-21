@@ -170,6 +170,14 @@ void rc_pipeline_Render()
 
         VideoDriver->setViewPort(irr::core::rect<irr::s32>(0,0,rc_canvas[rc_active_canvas].texture->getSize().Width,rc_canvas[rc_active_canvas].texture->getSize().Height));
 
+
+        // Render the RTT view texture for refraction materials.
+        {
+            irr::video::ITexture* fx_target = rc_postfx_getActiveTargetTexture(rc_active_canvas);
+            if(!fx_target)
+                fx_target = rc_canvas[rc_active_canvas].texture;
+            rc_fx_renderRTTView(VideoDriver, SceneManager, fx_target, rc_clear_color);
+        }
         irr::video::SColor current_color = rc_active_color;
         irr::video::SMaterial m;
         m.Lighting=false;
@@ -232,6 +240,7 @@ void rc_pipeline_Render()
         //render post effects
         if(rc_canvas[rc_active_canvas].post_effect.is_active)
         {
+            VideoDriver->setRenderTarget(rc_canvas[rc_active_canvas].texture, true, true, rc_clear_color);
             rc_renderPostEffect(rc_active_canvas);
         }
 

@@ -2778,7 +2778,7 @@ irr::video::ITexture* getPOTTexture(std::string img_file)
 
 	if ( dimOptimal != origDim)
 	{
-	    std::cout << "actual (" << origDim.Width << ", " << origDim.Height << ")  padded(" << dimOptimal.Width << ", " << dimOptimal.Height << ") " << std::endl;
+	    //std::cout << "actual (" << origDim.Width << ", " << origDim.Height << ")  padded(" << dimOptimal.Width << ", " << dimOptimal.Height << ") " << std::endl;
 	    irr::video::IImage* imgLogo2 = VideoDriver->createImage(irr::video::ECF_A8R8G8B8, dimOptimal);
 		memset(imgLogo2->getData(), 0, imgLogo2->getDataSizeFromFormat(imgLogo2->getColorFormat(), dimOptimal.Width, dimOptimal.Height));	// set to black
 		core::vector2di pos((dimOptimal.Width-origDim.Width)/2, (dimOptimal.Height-origDim.Height)/2);

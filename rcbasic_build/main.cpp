@@ -973,7 +973,7 @@ int main(int argc, char * argv[])
 
     if(rc_filename.compare("--version")==0)
     {
-        cout << "RCBASIC Compiler v4.13" << endl;
+        cout << "RCBASIC Compiler v4.14" << endl;
         return 0;
     }
 
@@ -1077,7 +1077,7 @@ int main(int argc, char * argv[])
         if(rcbasic_build_debug)
             rcbasic_output_debug_info();
 
-        rcbasic_output_debug_info();
+        //rcbasic_output_debug_info();
 
         fstream f("main.rc_data", fstream::trunc | fstream::out);
         f << max_n_reg << endl;
