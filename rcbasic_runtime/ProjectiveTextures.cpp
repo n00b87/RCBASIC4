@@ -92,10 +92,48 @@ CProjectiveTextures::CProjectiveTextures(irr::IrrlichtDevice* dev, irr::scene::I
 	"# 2 instructions, 1 R-regs \n"
 	;
 
-	// Load the shaders.
-	projTex = pGPU->addShaderMaterial(projector_vert.c_str(),
-									  projector_frag.c_str(),
-									  this,irr::video::EMT_TRANSPARENT_ADD_COLOR,0);
+	bool useGLES2Shader = (pVideo->getDriverType() == irr::video::EDT_OGLES2 ||
+						   pVideo->getDriverType() == irr::video::EDT_WEBGL1);
+
+	if (useGLES2Shader)
+	{
+		// GLES2/WebGL1 driver does not support ARB shaders.
+		// Use GLSL ES shaders instead.
+		const char* projector_vert_glsl =
+			"attribute vec3 inVertexPosition;\n"
+			"uniform mat4 uWVPMatrix;\n"
+			"uniform mat4 uTexGenMatrix;\n"
+			"varying vec4 vTexCoord;\n"
+			"void main()\n"
+			"{\n"
+			"    vTexCoord = uTexGenMatrix * vec4(inVertexPosition, 1.0);\n"
+			"    gl_Position = uWVPMatrix * vec4(inVertexPosition, 1.0);\n"
+			"}\n";
+
+		const char* projector_frag_glsl =
+			"precision mediump float;\n"
+			"uniform sampler2D uTextureUnit0;\n"
+			"varying vec4 vTexCoord;\n"
+			"void main()\n"
+			"{\n"
+			"    if (vTexCoord.w <= 0.0) discard;\n"
+			"    vec2 uv = vTexCoord.xy / vTexCoord.w;\n"
+			"    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;\n"
+			"    gl_FragColor = texture2D(uTextureUnit0, uv);\n"
+			"}\n";
+
+		projTex = pGPU->addHighLevelShaderMaterial(
+			projector_vert_glsl, "main", irr::video::EVST_VS_2_0,
+			projector_frag_glsl, "main", irr::video::EPST_PS_2_0,
+			this, irr::video::EMT_TRANSPARENT_ADD_COLOR, 0);
+	}
+	else
+	{
+		// Load the shaders.
+		projTex = pGPU->addShaderMaterial(projector_vert.c_str(),
+										  projector_frag.c_str(),
+										  this,irr::video::EMT_TRANSPARENT_ADD_COLOR,0);
+	}
 }
 
 /* DESTRUCTOR */
@@ -221,6 +259,37 @@ void CProjectiveTextures::recalculateViewArea()
 
 void CProjectiveTextures::OnSetConstants(irr::video::IMaterialRendererServices* services,irr::s32 userData)
 {
+	bool useGLES2Shader = (pVideo->getDriverType() == irr::video::EDT_OGLES2 ||
+						   pVideo->getDriverType() == irr::video::EDT_WEBGL1);
+
+	if (useGLES2Shader)
+	{
+		irr::s32 uWVPMatrixID = services->getVertexShaderConstantID("uWVPMatrix");
+		irr::s32 uTexGenMatrixID = services->getVertexShaderConstantID("uTexGenMatrix");
+		irr::s32 uTextureUnit0ID = services->getPixelShaderConstantID("uTextureUnit0");
+
+		irr::core::matrix4 bias;
+		bias.makeIdentity();
+		bias.setTranslation(irr::core::vector3df(0.5f,0.5f,0));
+		bias.setScale(irr::core::vector3df(0.5f,-0.5f,1.0f));
+
+		irr::core::matrix4 texGenMatrix;
+		texGenMatrix = bias * ViewArea.getTransform(irr::video::ETS_PROJECTION);
+		texGenMatrix *= ViewArea.getTransform(irr::video::ETS_VIEW);
+		texGenMatrix *= pVideo->getTransform(irr::video::ETS_WORLD);
+		services->setVertexShaderConstant(uTexGenMatrixID, texGenMatrix.pointer(), 16);
+
+		irr::core::matrix4 worldViewProj;
+		worldViewProj = pVideo->getTransform(irr::video::ETS_PROJECTION);
+		worldViewProj *= pVideo->getTransform(irr::video::ETS_VIEW);
+		worldViewProj *= pVideo->getTransform(irr::video::ETS_WORLD);
+		services->setVertexShaderConstant(uWVPMatrixID, worldViewProj.pointer(), 16);
+
+		irr::s32 texUnit = 0;
+		services->setPixelShaderConstant(uTextureUnit0ID, &texUnit, 1);
+		return;
+	}
+
 	if(userData == 0)
 	{
 		irr::core::matrix4 bias;
