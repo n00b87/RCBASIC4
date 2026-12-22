@@ -5191,7 +5191,7 @@ int main(int argc, char * argv[])
     //rc_intern_dirChange("/home/n00b/GameDev/Ambient/Ambient_Project");
 	//rc_intern_dirChange("/home/n00b/GameDev/Ambient/Ambient_Project");
 	//rc_intern_dirChange("/home/n00b/Programs/out/rcbasic/examples/BSP_Map_Demo");
-	rc_intern_dirChange("/home/n00b/Programs/rcbasic/examples/Simple_3D_Platformer");
+	rc_intern_dirChange("/home/n00b/Programs/rcbasic/examples/Serenity_Demo2");
 	//rc_filename = "main.cbc";
 	//rc_filename = "debug.cbc";
 

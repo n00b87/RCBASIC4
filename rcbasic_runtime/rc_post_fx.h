@@ -1023,6 +1023,17 @@ public:
 };
 
 
+class PPE_MotionBlurCopy_callback: public video::IShaderConstantSetCallBack
+{
+public:
+    virtual void OnSetConstants(video::IMaterialRendererServices* services, s32 userData)
+    {
+        int var0=0;
+        services->setPixelShaderConstant("texture1", (float*)(&var0), 1);
+    }
+};
+
+
 
 
 class IPostProcessMotionBlur : public scene::ISceneNode
@@ -1038,6 +1049,8 @@ public:
     video::ITexture* accum; //the rendertarget
     int mat;
     PPE_MotionBlur_callback* callback;
+    PPE_MotionBlurCopy_callback* copy_callback;
+    bool has_prev_frame;
 
     IPostProcessMotionBlur(scene::ISceneNode* parent, scene::ISceneManager* mgr, s32 id): scene::ISceneNode(parent, mgr, id)
     {
@@ -1047,6 +1060,14 @@ public:
         Vertices[3] = video::S3DVertex( 1.0f, -1.0f, 0.0f,1,1,0, video::SColor(255,0,255,255), 1.0f, 1.0f);
         Vertices[4] = video::S3DVertex(-1.0f, -1.0f, 0.0f,1,1,0, video::SColor(255,0,255,255), 0.0f, 1.0f);
         Vertices[5] = video::S3DVertex( 1.0f,  1.0f, 0.0f,1,1,0, video::SColor(255,0,255,255), 1.0f, 0.0f);
+        has_prev_frame = false;
+    }
+
+
+    // Call this after the effect was paused, so the old frame is not mixed in.
+    void resetHistory()
+    {
+        has_prev_frame = false;
     }
 
 
@@ -1085,20 +1106,37 @@ public:
         video::IVideoDriver* driver = smgr->getVideoDriver();
         video::IGPUProgrammingServices* gpu = driver->getGPUProgrammingServices();
 
+        const c8* vertShaderPtr = vertShader.c_str();
+        const c8* fragShaderPtr = fragShader.c_str();
+        const c8* fragShader2Ptr = fragShader2.c_str();
+
+        if(rc_postfx_useGLES2(driver))
+        {
+            // The fragment shaders above also use only GLSL ES 1.00 features
+            // (varying, texture2D, gl_FragColor). They only need a precision.
+            static stringc fragShaderES = stringc("precision mediump float;\n") + fragShader;
+            static stringc fragShader2ES = stringc("precision mediump float;\n") + fragShader2;
+
+            vertShaderPtr = rc_postfx_gles2_vertex_shader();
+            fragShaderPtr = fragShaderES.c_str();
+            fragShader2Ptr = fragShader2ES.c_str();
+        }
+
         callback= new PPE_MotionBlur_callback();
         callback->strength=strength;
+        copy_callback= new PPE_MotionBlurCopy_callback();
 
         Material.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
         (
-               vertShader.c_str(), "main", video::EVST_VS_1_1,
-               fragShader.c_str(), "main", video::EPST_PS_1_1,
+               vertShaderPtr, "main", video::EVST_VS_1_1,
+               fragShaderPtr, "main", video::EPST_PS_1_1,
                callback, (video::EMT_SOLID)
         );
         Accum.MaterialType=(E_MATERIAL_TYPE)gpu->addHighLevelShaderMaterial
         (
-               vertShader.c_str(), "main", video::EVST_VS_1_1,
-               fragShader2.c_str(), "main", video::EPST_PS_1_1,
-               NULL, (video::EMT_SOLID)
+               vertShaderPtr, "main", video::EVST_VS_1_1,
+               fragShader2Ptr, "main", video::EPST_PS_1_1,
+               copy_callback, (video::EMT_SOLID)
         );
         next = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
         prev = driver->addRenderTargetTexture(core::dimension2d<u32>(sizeW,sizeH));
@@ -1106,13 +1144,13 @@ public:
 
         Material.Wireframe = false;
         Material.Lighting = false;
-        Material.setTexture(0, next);
-        Material.setTexture(1,prev);
+        rc_postfx_set_render_texture(Material, 0, next);
+        rc_postfx_set_render_texture(Material, 1, prev);
 
 
         Accum.Wireframe = false;
         Accum.Lighting = false;
-        Accum.setTexture(0, accum);
+        rc_postfx_set_render_texture(Accum, 0, accum);
     }
 
 
@@ -1127,6 +1165,12 @@ public:
         driver->setRenderTarget(next, true, true, video::SColor(0,0,0,0));
         SceneManager->drawAll();
 
+        // The first frame has no prev image yet. Use full strength so the
+        // output does not fade in from the empty render target.
+        float saved_strength = callback->strength;
+        if(!has_prev_frame)
+            callback->strength = 1.0f;
+
         driver->setRenderTarget(accum, true, true, video::SColor(0,0,0,0));     //Combine Next&prev in accum
         driver->setMaterial(Material);
         driver->setTransform(video::ETS_WORLD, AbsoluteTransformation);
@@ -1136,6 +1180,9 @@ public:
         driver->setMaterial(Accum);
         driver->setTransform(video::ETS_WORLD, AbsoluteTransformation);
         driver->drawIndexedTriangleList(&Vertices[0], 6, &indices[0], 2);
+
+        callback->strength = saved_strength;
+        has_prev_frame = true;
     }
 
     virtual void renderFinal()
@@ -1702,6 +1749,14 @@ void rc_setPostEffectActive(int canvas_id, bool flag)
         return;
 
     rc_canvas[canvas_id].post_effect.is_active = flag;
+
+    // Motion blur keeps the last frame. Drop it when the effect is resumed.
+    if(flag && rc_canvas[canvas_id].post_effect.type == RC_POST_PROCESS_MOTION_BLUR &&
+       rc_canvas[canvas_id].post_effect.object)
+    {
+        IPostProcessMotionBlur* Blur = (IPostProcessMotionBlur*) rc_canvas[canvas_id].post_effect.object;
+        Blur->resetHistory();
+    }
 }
 
 bool rc_postEffectIsActive(int canvas_id)
