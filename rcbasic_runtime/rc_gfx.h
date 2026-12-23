@@ -3466,12 +3466,12 @@ void rc_getImageSize(int img_id, double* w, double* h)
     }
 }
 
-void rc_setColorKey(int img_id, Uint32 colorkey)
+void rc_setColorKey(int img_id, double colorkey)
 {
     if(!rc_imageExists(img_id))
         return;
 
-    if(colorkey == -1)
+    if(colorkey < 0)
 	{
 		Uint32* img_pixels = (Uint32*)rc_image[img_id].image->lock();
 		colorkey = img_pixels[0];
