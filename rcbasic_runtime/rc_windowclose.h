@@ -123,7 +123,14 @@ bool rc_update()
 	if(rc_window_setfps)
 	{
 		int frame_delay = 1000/rc_setfps_refresh_rate;
-		while( (SDL_GetTicks()-rc_setfps_timer) < frame_delay ){}
+		while( (SDL_GetTicks()-rc_setfps_timer) < frame_delay )
+		{
+			#ifdef RC_WEB
+			emscripten_sleep(0);
+			#else
+			SDL_Delay(0);
+			#endif
+		}
 		rc_setfps_timer = SDL_GetTicks();
 	}
 
